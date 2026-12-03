@@ -3,9 +3,10 @@
   "version": "2.0.0.alpha-1",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.21.0",
+  "packageManager": "pnpm@12.17.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=26 <27",
+    "pnpm": ">=12 <13"
   },
   "browserslist": [
     "baseline widely available"
