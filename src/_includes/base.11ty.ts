@@ -176,7 +176,7 @@ const renderBasePage = (data: BasePageData): string => {
     header: buildHeader(nav, site, data.page?.url),
     headerBorder: "scroll",
     headerSize: "sm",
-    stickyHeader: "always",
+    headerSticky: "always",
   });
 
   /* Stamps a stored lightswitch override onto the root before its content
