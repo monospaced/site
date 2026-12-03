@@ -11,12 +11,11 @@
     "baseline widely available"
   ],
   "scripts": {
-    "catalog": "mkdir -p .vscode && cp node_modules/@monospaced/set-config/set.catalog.css .vscode/set.catalog.css",
     "dev": "NODE_OPTIONS=\"--import tsx\" eleventy --serve",
     "build": "NODE_OPTIONS=\"--import tsx\" eleventy",
     "lint": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\" --allow-empty-input",
-    "postinstall": "pnpm run catalog",
+    "prepare": "node scripts/sync-set.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
