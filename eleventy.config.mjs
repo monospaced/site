@@ -52,7 +52,9 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addPassthroughCopy({
-    "node_modules/@monospaced/set-core/dist/core.css": "assets/set-core.css",
+    // The site renders one brand, so it ships that brand's stylesheet only.
+    "node_modules/@monospaced/set-core/dist/core-mnsp.css":
+      "assets/set-core.css",
     "node_modules/@monospaced/set-assets/src/favicons": "assets/favicons",
     "node_modules/@monospaced/set-assets/src/fonts": "assets/fonts",
     "node_modules/@monospaced/set-assets/src/fonts.css": "assets/fonts.css",
