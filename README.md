@@ -26,4 +26,9 @@ pnpm lint
 pnpm lint:css
 ```
 
+`pnpm install` also runs `scripts/sync-set.mjs`, which copies the Set token
+catalog (`.vscode/set.catalog.css`), the agent skills (`.claude/skills/`) and
+`DESIGN.md` into place. They are gitignored: upgrade Set to refresh them rather
+than editing them by hand.
+
 Deployed on Netlify — see [netlify.toml](netlify.toml).

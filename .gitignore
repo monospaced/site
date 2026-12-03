@@ -3,3 +3,11 @@ Thumbs.db
 dist/
 node_modules/
 .vscode/
+
+# Copied from Set on every install by scripts/sync-set.mjs.
+.claude/skills/set/
+.claude/skills/set-*/
+DESIGN.md
+
+.claude/settings.local.json
+.claude/.cc-writes/
