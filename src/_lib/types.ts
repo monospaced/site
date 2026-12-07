@@ -51,7 +51,7 @@ export interface HomeProject {
 }
 
 export interface HomeClient {
-  /** File name, without extension, of a sized logo in `logos/row/`. */
+  /** File name, without extension, of a logo in `logos/`. */
   logo: string;
   name: string;
 }
