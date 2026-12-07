@@ -167,14 +167,14 @@ importers:
   .:
     dependencies:
       '@monospaced/set-assets':
-        specifier: ^0.28.1
-        version: 0.28.1
+        specifier: ^0.28.2
+        version: 0.28.2
       '@monospaced/set-core':
-        specifier: ^0.28.1
-        version: 0.28.1
+        specifier: ^0.28.2
+        version: 0.28.2
       '@monospaced/set-markdown':
-        specifier: ^0.28.1
-        version: 0.28.1(supports-color@10.2.2)
+        specifier: ^0.28.2
+        version: 0.28.2(supports-color@10.2.2)
     devDependencies:
       '@11ty/eleventy':
         specifier: ^3.1.6
@@ -183,14 +183,14 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(supports-color@10.2.2)
       '@monospaced/set-config':
-        specifier: ^0.28.1
-        version: 0.28.1(browserslist@4.28.9)(eslint@10.8.0(supports-color@10.2.2))(stylelint@17.14.1(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)(typescript@6.0.3)
+        specifier: ^0.28.2
+        version: 0.28.2(browserslist@4.28.9)(eslint@10.8.0(supports-color@10.2.2))(stylelint@17.14.1(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)(typescript@6.0.3)
       '@monospaced/set-skills':
-        specifier: ^0.28.1
-        version: 0.28.1
+        specifier: ^0.28.2
+        version: 0.28.2
       '@monospaced/set-tokens':
-        specifier: ^0.28.1
-        version: 0.28.1
+        specifier: ^0.28.2
+        version: 0.28.2
       '@types/node':
         specifier: ^26.1.2
         version: 26.1.2
@@ -626,11 +626,11 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@monospaced/set-assets@0.28.1':
-    resolution: {integrity: sha512-H3dBPTH0lkodaKt42OacWXGbHZXgWbJc+RGgja4rEOVnhpzuq+Oju/0wHo0I6+b/YHzwLvD61Yd6QZnp39EDRg==}
+  '@monospaced/set-assets@0.28.2':
+    resolution: {integrity: sha512-Zfh+PMKli8LYT/BUgstm/ceB7KYdW4nTMzOSt8RqOrhQLgll2BCk9JbdPG3KZo2uzFvLM5E9L9Zj5NhA0TaI4Q==}
 
-  '@monospaced/set-config@0.28.1':
-    resolution: {integrity: sha512-8xS6gKCluiVrCBiaUUy8bgqJmnhZ+/G0CeSxgWIGSmtzrrHxT6gWmuatrU3B+jRCaRpSwWrorjikuysitHpszg==}
+  '@monospaced/set-config@0.28.2':
+    resolution: {integrity: sha512-emp84RCito+hBjLhFIELg2jj5q4Upv2YIgZ6HAc994jOvg48+om+ZaX3/1+xHok/9G8ArMgnR1v28/rzeXJTKA==}
     peerDependencies:
       browserslist: ^4.26.0
       eslint: ^10.0.0
@@ -647,23 +647,23 @@ packages:
       typescript:
         optional: true
 
-  '@monospaced/set-core@0.28.1':
-    resolution: {integrity: sha512-XTij7E0MRFeLT29rh8t5lwGqzPQJ+XV6yzNTqq8hklceSPy0esZmtoejKbNe0tFRSg89ZwV7H6aVWf8TTbHADg==}
+  '@monospaced/set-core@0.28.2':
+    resolution: {integrity: sha512-f0MtpGaHgpBDa5zo/z2p7b5DSNBQkIX0bC32qkK0w7U4sEKmec9nmT6zbGRnCe8e4FURS0wLsoqJvN+HJURgYw==}
     engines: {node: '>=22.12'}
 
-  '@monospaced/set-icons@0.28.1':
-    resolution: {integrity: sha512-5rXYNvN8YOVxEY2Ryb9tjh50GRQJ4adE9dVY+ehEGyZBMe205cT82V/uY4v1YktIIXWY6q4hhQLMQlETEakR0g==}
+  '@monospaced/set-icons@0.28.2':
+    resolution: {integrity: sha512-EJhLx/tYVNigw9Ce6NJlCWopWavSVvc8OMgKJXNX2MbBL0wDRbXY9RShNfpaxkl1JW2y8z+HWwty41sTgtypDg==}
     engines: {node: '>=22.12'}
 
-  '@monospaced/set-markdown@0.28.1':
-    resolution: {integrity: sha512-dVBZEyAzsEST9J3HKus909sS1sbPmH8ejodAvlJyJYv9zAyOu/fwwyD7AwBwLl/HNArkBfc8CXxrSMIK4Sjh9A==}
+  '@monospaced/set-markdown@0.28.2':
+    resolution: {integrity: sha512-Xp6zRp22CM9ZrtjmgU+pYaHMHmPxbGARESI4ZovqH6wiHJrg9MD9M3/mOx1bQRof6lxuneKVm9+7Lfu7lLG5KQ==}
     engines: {node: '>=22.12'}
 
-  '@monospaced/set-skills@0.28.1':
-    resolution: {integrity: sha512-gJBbkSOmzDteeCKn7FqLV/USiJqauw0tHiCz5wYQPsP+kGcs7RZUoJLK+BTNgiYryau9XHEUPeBqp/SRgUc6pA==}
+  '@monospaced/set-skills@0.28.2':
+    resolution: {integrity: sha512-1nEEND1k4eTy4vlLgUca5vPQPHZzRrxBB0TPoVerDCcPdlQJmE4gAJJL6Kg4ufoA7N/xVrGBTj9ZNUxN8asVtQ==}
 
-  '@monospaced/set-tokens@0.28.1':
-    resolution: {integrity: sha512-4XjKAYRq9eWozD0n9uQHXpiONqkjYq2bgOtkTrkiHvaULXCOpvR54pUO9qSgG+RnJ0ZipFIs1fkF2bD8Pn1ukQ==}
+  '@monospaced/set-tokens@0.28.2':
+    resolution: {integrity: sha512-MIpdOAcYgDm45znc2zapKEjH4+VbuZkux9/Gg/revs5RxM1NuYkS/hz1HaugGboXOvff/kmHnyi35080MxEtzg==}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -3067,9 +3067,9 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@monospaced/set-assets@0.28.1': {}
+  '@monospaced/set-assets@0.28.2': {}
 
-  '@monospaced/set-config@0.28.1(browserslist@4.28.9)(eslint@10.8.0(supports-color@10.2.2))(stylelint@17.14.1(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)(typescript@6.0.3)':
+  '@monospaced/set-config@0.28.2(browserslist@4.28.9)(eslint@10.8.0(supports-color@10.2.2))(stylelint@17.14.1(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.8.0(supports-color@10.2.2))
       '@eslint/json': 2.1.1
@@ -3093,13 +3093,13 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@monospaced/set-core@0.28.1':
+  '@monospaced/set-core@0.28.2':
     dependencies:
-      '@monospaced/set-icons': 0.28.1
+      '@monospaced/set-icons': 0.28.2
 
-  '@monospaced/set-icons@0.28.1': {}
+  '@monospaced/set-icons@0.28.2': {}
 
-  '@monospaced/set-markdown@0.28.1(supports-color@10.2.2)':
+  '@monospaced/set-markdown@0.28.2(supports-color@10.2.2)':
     dependencies:
       deepmerge: 4.3.1
       rehype-color-chips: 0.2.0
@@ -3116,9 +3116,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@monospaced/set-skills@0.28.1': {}
+  '@monospaced/set-skills@0.28.2': {}
 
-  '@monospaced/set-tokens@0.28.1': {}
+  '@monospaced/set-tokens@0.28.2': {}
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
