@@ -144,7 +144,8 @@ html {
    viewport. */
 :where(.set) .site-section {
   display: grid;
-  gap: var(--set-spacing-vertical-700) var(--set-layout-grid-gap-md);
+  gap: var(--site-section-stack-gap, var(--set-spacing-vertical-700))
+    var(--set-layout-grid-gap-md);
   grid-template-columns: repeat(12, minmax(0, 1fr));
 
   .label,
@@ -161,6 +162,12 @@ html {
       grid-column: 5 / -1;
     }
   }
+}
+
+/* Stacked, a title over the portrait reads as further away than one over
+   type, so About sits closer to its title than the other sections do. */
+:where(.set) .site-section:has(> .body > .home-about) {
+  --site-section-stack-gap: var(--set-spacing-vertical-500);
 }
 
 /* The portrait, 174px square (29 lines of the 6px grid), then the copy.
@@ -220,10 +227,13 @@ html {
 
   color: var(--set-color-foreground-prose);
   overflow: clip;
-  padding-block: var(--set-spacing-vertical-700);
+
+  /* Set by eye, so the line sits evenly between the sections around it. */
+  padding-block: var(--set-spacing-vertical-500)
+    var(--set-spacing-vertical-600);
 
   @media (width >= 64em) {
-    padding-block: var(--set-spacing-vertical-800);
+    padding-block-end: var(--set-spacing-vertical-775);
   }
 
   /* Three lists side by side. One loop moves the track by one list, so it
