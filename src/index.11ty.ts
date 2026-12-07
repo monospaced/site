@@ -33,7 +33,9 @@ const heroExport = (name: string) => screenExport(HERO_BASE, name);
 
 const HERO_SOURCES = [
   {
-    media: "(orientation: portrait) and (width <= 640px) and (height <= 800px)",
+    // 800px deep, but allowed up to 900 so current phones get it: scaled
+    // up by an eighth at most, at half the weight of the next size.
+    media: "(orientation: portrait) and (width <= 640px) and (height <= 900px)",
     ...heroExport("4x5--640"),
   },
   {
@@ -80,18 +82,19 @@ const renderHero = (data: HomeData & { site: SiteData }): string =>
     }),
   })}</div>`;
 
-/* Every image here is a 16:9 export, the same shape as the videos. */
+/* Every image here is a 16:9 export, the same shape as the videos. A video
+   shows its poster and loads nothing more until it nears the viewport, when
+   the script starts it (see scripts/motion.js). */
 const renderProjectMedia = ({ image, video }: HomeProject): string => {
   if (video) {
     return renderSetVideo({
-      autoPlay: true,
       fit: "fluid",
       height: video.height,
       loop: true,
       muted: true,
       playsInline: true,
       poster: video.poster,
-      preload: "metadata",
+      preload: "none",
       src: video.src,
       width: video.width,
     });

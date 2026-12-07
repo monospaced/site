@@ -52,25 +52,25 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addPassthroughCopy({
-    // The site renders one brand, so it ships that brand's stylesheet only.
-    "node_modules/@monospaced/set-core/dist/core-mnsp.css":
-      "assets/set-core.css",
     "node_modules/@monospaced/set-assets/src/favicons": "assets/favicons",
     "node_modules/@monospaced/set-assets/src/fonts": "assets/fonts",
-    "node_modules/@monospaced/set-assets/src/fonts.css": "assets/fonts.css",
     "src/v1": "v1",
   });
 
+  // One script and one stylesheet. The stylesheet is the font faces, Set's
+  // styles for the one brand the site renders, then the site's own. It sits
+  // beside the fonts folder, so the font URLs are left as they are.
   eleventyConfig.on("eleventy.after", async () => {
     await build({
       entryPoints: {
         "assets/main": "src/scripts/index.js",
-        styles: "src/styles.css",
+        "assets/styles": "src/styles.css",
       },
       outdir: "dist",
       bundle: true,
       minify: true,
       format: "esm",
+      external: ["*.woff2"],
       target: esbuildTarget,
     });
   });

@@ -37,12 +37,6 @@
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
 
-# Unhashed site stylesheet changes between deploys — revalidate.
-[[headers]]
-  for = "/styles.css"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
-
 # Subset font files are content-stable — safe to cache long.
 [[headers]]
   for = "/assets/fonts/*"

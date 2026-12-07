@@ -1,3 +1,8 @@
+/* The site's one stylesheet: the font faces and Set's styles for the brand
+   are bundled in ahead of the site's own. */
+@import url("@monospaced/set-assets/fonts.css");
+@import url("@monospaced/set-core/styles/mnsp.css");
+
 /* Site-specific structures composed alongside Set components. Values come
    from Set tokens; breakpoints are written literally because media queries
    cannot read custom properties. */
