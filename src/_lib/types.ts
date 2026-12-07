@@ -32,10 +32,10 @@ export interface HomeImage {
   still?: string;
 }
 
-/** A silent, looping screen recording. */
+/** A silent, looping screen recording, started once it nears the viewport. */
 export interface HomeVideo {
   height: number;
-  /** A still shown before playback, and when autoplay is held back. */
+  /** A still shown before playback, and whenever motion is held back. */
   poster?: string;
   src: string;
   width: number;

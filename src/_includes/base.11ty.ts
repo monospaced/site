@@ -273,9 +273,7 @@ const renderBasePage = (data: BasePageData): string => {
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="${attr(site.title)}" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/Berkeley Mono Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/set-core.css">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/styles.css">
 ${motionBootstrap}</head>
 <body>${root}<script type="module" src="/assets/main.js"></script></body>
 </html>`;

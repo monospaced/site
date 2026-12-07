@@ -3,12 +3,30 @@ import { MOTION_STORAGE_KEY, renderMotionButton } from "../_lib/motion";
 // The motion switch (see _lib/motion.ts). The state lives on the document as
 // `data-motion="off"`, which the styles read, and is remembered between
 // visits. Under reduced motion the switch is hidden by its styles and Set
-// already holds everything still.
+// already holds its own components still.
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const reducedMotion = matchMedia(REDUCED_MOTION_QUERY);
 const motionSwitch = document.querySelector(".site-motion");
+
+// The looping videos in or near the viewport. A video loads nothing but its
+// poster until it first gets here, and stops again when it leaves.
+const nearVideos = new Set();
 
 export const isMotionOff = () =>
   document.documentElement.dataset.motion === "off";
+
+// A video plays while it is near the viewport and motion is on.
+const applyVideos = () => {
+  const still = isMotionOff() || reducedMotion.matches;
+
+  for (const video of document.querySelectorAll("video[loop]")) {
+    if (still || !nearVideos.has(video)) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }
+};
 
 const applyMotion = () => {
   const off = isMotionOff();
@@ -29,15 +47,7 @@ const applyMotion = () => {
     }
   }
 
-  for (const video of document.querySelectorAll("video[loop]")) {
-    if (off) {
-      video.removeAttribute("autoplay");
-      video.pause();
-    } else {
-      video.setAttribute("autoplay", "");
-      video.play().catch(() => {});
-    }
-  }
+  applyVideos();
 
   // An animated image can't be paused, so it swaps to the still that Set
   // already offers under reduced motion. Each still source is limited to
@@ -67,7 +77,8 @@ const applyMotion = () => {
   }
 };
 
-// Shows the switch and applies the remembered state.
+// Shows the switch, applies the remembered state, and keeps it applied as
+// videos come and go and the reduced-motion preference changes.
 export const initMotion = () => {
   if (motionSwitch) {
     motionSwitch.hidden = false;
@@ -91,7 +102,29 @@ export const initMotion = () => {
 
       applyMotion();
     });
-
-    applyMotion();
   }
+
+  // Half a viewport of margin, so a video has started by the time it
+  // scrolls into view.
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) {
+          nearVideos.add(target);
+        } else {
+          nearVideos.delete(target);
+        }
+      }
+
+      applyVideos();
+    },
+    { rootMargin: "50% 0px" },
+  );
+
+  for (const video of document.querySelectorAll("video[loop]")) {
+    videoObserver.observe(video);
+  }
+
+  reducedMotion.addEventListener("change", applyVideos);
+  applyMotion();
 };
