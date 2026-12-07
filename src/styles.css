@@ -312,9 +312,10 @@ html {
    column. */
 :where(.set) .home-contact {
   margin-block-start: var(--set-spacing-vertical-800);
-  padding-block-end: var(--set-spacing-vertical-700);
+  padding-block-end: var(--set-spacing-vertical-775);
 
-  /* None from notebook up: the section's own padding is enough. */
+  /* None from notebook up, where the copy sits well clear of the footer's
+     content and the section's own padding is enough. */
   @media (width >= 64em) {
     padding-block-end: 0;
   }
@@ -328,9 +329,10 @@ html {
     --set-typography-font-variation-settings-default
   );
   max-inline-size: var(--set-typography-measure-default);
-  padding-block-end: var(--set-spacing-vertical-700);
+  padding-block-end: var(--set-spacing-vertical-775);
 
-  /* None from notebook up: the section's own padding is enough. */
+  /* None from notebook up, where the copy sits well clear of the footer's
+     content and the section's own padding is enough. */
   @media (width >= 64em) {
     padding-block-end: 0;
   }
