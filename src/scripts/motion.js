@@ -43,7 +43,7 @@ const applyMotion = () => {
     });
 
     if (focused) {
-      motionSwitch.querySelector("button").focus();
+      motionSwitch.querySelector("button").focus({ preventScroll: true });
     }
   }
 

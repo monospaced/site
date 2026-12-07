@@ -289,30 +289,10 @@ html {
     }
   }
 
-  /* The same still, while motion is paused with the motion switch. */
-  :root[data-motion="off"] & {
-    .track {
-      animation: none;
-      display: block;
-      inline-size: auto;
-    }
-
-    .list {
-      flex-wrap: wrap;
-      justify-content: center;
-      padding: var(--set-spacing-vertical-500)
-        var(--set-layout-container-gutter-default);
-      row-gap: var(--set-spacing-vertical-500);
-
-      /* Evens out the rows where supported. */
-      @supports (flex-wrap: wrap balance) {
-        flex-wrap: wrap balance;
-      }
-    }
-
-    .list[aria-hidden] {
-      display: none;
-    }
+  /* Paused with the motion switch, the line stops where it is. It keeps its
+     shape, so nothing on the page moves. */
+  :root[data-motion="off"] & .track {
+    animation-play-state: paused;
   }
 }
 
