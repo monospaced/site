@@ -40,7 +40,9 @@ export interface HomeImage {
 /** A silent, looping screen recording, started once it nears the viewport. */
 export interface HomeVideo {
   height: number;
-  /** A still shown before playback, and whenever motion is held back. */
+  /** A still shown before playback, and whenever motion is held back. A
+      video takes one poster for every viewport: 960 wide covers all but
+      the widths where the videos stack at more than 480px. */
   poster?: string;
   src: string;
   width: number;
