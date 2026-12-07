@@ -73,11 +73,9 @@ const buildNav = (nav: NavData, currentUrl?: string): string =>
 
 /* The motion switch (see _lib/motion.ts) in a wrapper, which carries what
    Button has no prop for: hidden until the script runs, and hidden under
-   reduced motion, where nothing moves. On a page where nothing moves it is
-   disabled, so the header keeps the same controls on every page. */
-const buildMotionSwitch = (enabled: boolean): string =>
+   reduced motion, where nothing moves. Only a page with motion has it. */
+const buildMotionSwitch = (): string =>
   `<span class="site-motion" hidden>${renderMotionButton({
-    disabled: !enabled,
     paused: false,
   })}</span>`;
 
@@ -118,7 +116,7 @@ const buildHeader = (
                 nowrap: true,
                 children:
                   renderSetLightswitch({ size: "lg" }) +
-                  buildMotionSwitch(motion === true),
+                  (motion ? buildMotionSwitch() : ""),
               }),
           }),
       }),
