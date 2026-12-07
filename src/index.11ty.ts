@@ -82,6 +82,12 @@ const renderHero = (data: HomeData & { site: SiteData }): string =>
     }),
   })}</div>`;
 
+/* The lead project's image is never drawn wider than 959px (just below the
+   notebook breakpoint), so its main export is 1920 wide. Up to this width
+   it is drawn at 480px or less, and the narrow export, half the size, is
+   enough. */
+const PROJECT_IMAGE_NARROW = "(width <= 512px)";
+
 /* Every image here is a 16:9 export, the same shape as the videos. A video
    shows its poster and loads nothing more until it nears the viewport, when
    the script starts it (see scripts/motion.js). */
@@ -107,6 +113,13 @@ const renderProjectMedia = ({ image, video }: HomeProject): string => {
         aspectRatio: "16:9",
         fit: "cover",
         lazy: true,
+        sources: image.narrow && [
+          {
+            media: PROJECT_IMAGE_NARROW,
+            srcSet: image.narrow.src,
+            stillSrc: image.narrow.still,
+          },
+        ],
         src: image.src,
         stillSrc: image.still,
       })

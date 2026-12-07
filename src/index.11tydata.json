@@ -10,8 +10,12 @@
         "body": "Monospaced's brand design system for digital experiences, a reference implementation for its design systems practice, and a testbed for new approaches.",
         "image": {
           "adaptive": true,
-          "src": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--{scheme}.avif",
-          "still": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--adaptive.svg"
+          "src": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--1920--{scheme}.avif",
+          "still": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--1920--adaptive.svg",
+          "narrow": {
+            "src": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--960--{scheme}.avif",
+            "still": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--960--adaptive.svg"
+          }
         }
       },
       {

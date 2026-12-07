@@ -30,6 +30,11 @@ export interface HomeImage {
   src: string;
   /** For an animated image: the adaptive still shown under reduced motion. */
   still?: string;
+  /** A smaller export of the same image, for narrow viewports. */
+  narrow?: {
+    src: string;
+    still?: string;
+  };
 }
 
 /** A silent, looping screen recording, started once it nears the viewport. */
