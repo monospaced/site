@@ -18,9 +18,71 @@ export interface SiteData {
   url: string;
 }
 
+export interface HomeSection {
+  title: string;
+}
+
+export interface HomeImage {
+  /** An adaptive export from Screen, which follows the theme. */
+  adaptive: boolean;
+  /** An animated image puts `{scheme}` in `src` where "light" or "dark"
+      goes. */
+  src: string;
+  /** For an animated image: the adaptive still shown under reduced motion. */
+  still?: string;
+}
+
+/** A silent, looping screen recording. */
+export interface HomeVideo {
+  height: number;
+  /** A still shown before playback, and when autoplay is held back. */
+  poster?: string;
+  src: string;
+  width: number;
+}
+
+export interface HomeProject {
+  body: string;
+  href: string;
+  /** Each project has an image or a video. */
+  image?: HomeImage;
+  title: string;
+  video?: HomeVideo;
+}
+
+export interface HomeClient {
+  /** File name, without extension, of a sized logo in `logos/row/`. */
+  logo: string;
+  name: string;
+}
+
+export interface HomeContact {
+  href: string;
+  /** What kind of contact it is, such as "Email". */
+  label: string;
+  /** The address or handle, shown as the link. */
+  text: string;
+}
+
 export interface HomeData {
-  headline: string;
-  subhead: string;
+  /** The copy is in `src/about/content.md`. The section ends with the
+      contact details. */
+  about: HomeSection;
+  /** The logo row. It has no title: it follows on from Projects. */
+  clients: {
+    items: HomeClient[];
+  };
+  /** Shown at the end of the About section, under its own smaller title:
+      each way to get in touch, as a label and a linked handle. */
+  contact: HomeSection & {
+    items: HomeContact[];
+  };
+  /** Monospaced's own projects and client work; the first item leads. */
+  projects: HomeSection & {
+    items: HomeProject[];
+  };
+  /** One short line on the hero, and the page's h1: what Monospaced is. */
+  strapline: string;
 }
 
 export interface NotFoundData {

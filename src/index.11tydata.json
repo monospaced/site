@@ -1,4 +1,111 @@
 {
-  "headline": "UI systems, design engineering and modern front-end development",
-  "subhead": "Monospaced is an independent UI consultancy, helping organisations turn brand and product design into interfaces that teams can ship, scale and evolve."
+  "motion": true,
+  "strapline": "Design systems consultancy",
+  "projects": {
+    "title": "Projects",
+    "items": [
+      {
+        "title": "Set",
+        "href": "https://set.monospaced.com",
+        "body": "Monospaced's brand design system for digital experiences, a reference implementation for its design systems practice, and a testbed for new approaches.",
+        "image": {
+          "adaptive": true,
+          "src": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--{scheme}.avif",
+          "still": "https://res.cloudinary.com/monospaced/image/upload/set--16x9--adaptive.svg"
+        }
+      },
+      {
+        "title": "Screen",
+        "href": "https://screen.monospaced.com",
+        "body": "Monospaced's brand image tool. Turns a photograph into a 2-level ordered-dither bitmap.",
+        "video": {
+          "poster": "https://res.cloudinary.com/monospaced/image/upload/screen--16x9--1280--dark.png",
+          "src": "https://res.cloudinary.com/monospaced/video/upload/screen--16x9--1280.mp4",
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "title": "Hackney Showroom",
+        "href": "https://hackneyshowroom.com",
+        "body": "Latest client work. A system the client's team runs themselves, handed over with documentation and training.",
+        "video": {
+          "poster": "https://res.cloudinary.com/monospaced/image/upload/hackney-showroom--16x9--1280--poster.jpg",
+          "src": "https://res.cloudinary.com/monospaced/video/upload/hackney-showroom--16x9--1280.mp4",
+          "width": 1280,
+          "height": 720
+        }
+      }
+    ]
+  },
+  "clients": {
+    "items": [
+      {
+        "name": "Best Buy",
+        "logo": "best-buy"
+      },
+      {
+        "name": "BT",
+        "logo": "bt"
+      },
+      {
+        "name": "Compass Group",
+        "logo": "compass-group"
+      },
+      {
+        "name": "Dow Jones",
+        "logo": "dow-jones"
+      },
+      {
+        "name": "dunnhumby",
+        "logo": "dunnhumby"
+      },
+      {
+        "name": "Findmypast",
+        "logo": "findmypast"
+      },
+      {
+        "name": "Hilton",
+        "logo": "hilton"
+      },
+      {
+        "name": "Hubble",
+        "logo": "hubble"
+      },
+      {
+        "name": "Just Eat",
+        "logo": "just-eat"
+      },
+      {
+        "name": "The National Lottery",
+        "logo": "national-lottery"
+      },
+      {
+        "name": "Social360 (Acquired by Signal AI)",
+        "logo": "signal-ai"
+      },
+      {
+        "name": "Thomson Reuters",
+        "logo": "thomson-reuters"
+      }
+    ]
+  },
+  "about": {
+    "title": "About"
+  },
+  "contact": {
+    "title": "Contact",
+    "items": [
+      {
+        "label": "Email",
+        "text": "scott@monospaced.com",
+        "href": "mailto:scott@monospaced.com"
+      },
+      {
+        "label": "LinkedIn",
+        "text": "@scottboyle",
+        "href": "https://www.linkedin.com/in/scottboyle/"
+      }
+    ]
+  }
 }
