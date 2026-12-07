@@ -11,16 +11,9 @@ export const MOTION_STORAGE_KEY = "site-motion";
 /* The switch shows the action it will take, and its hidden label says the
    same. Set's Button has no live props, so the script renders it again when
    the state changes. */
-export const renderMotionButton = ({
-  disabled,
-  paused,
-}: {
-  disabled: boolean;
-  paused: boolean;
-}): string =>
+export const renderMotionButton = ({ paused }: { paused: boolean }): string =>
   renderSetButton({
     appearance: "text",
-    disabled,
     icon: paused ? "play" : "pause",
     label: paused ? "Play motion" : "Pause motion",
     labelVisibility: "hidden",

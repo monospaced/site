@@ -37,10 +37,7 @@ const applyMotion = () => {
     const button = motionSwitch.querySelector("button");
     const focused = document.activeElement === button;
 
-    button.outerHTML = renderMotionButton({
-      disabled: button.disabled,
-      paused: off,
-    });
+    button.outerHTML = renderMotionButton({ paused: off });
 
     if (focused) {
       motionSwitch.querySelector("button").focus({ preventScroll: true });
