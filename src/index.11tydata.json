@@ -23,7 +23,7 @@
         "href": "https://screen.monospaced.com",
         "body": "Monospaced's brand image tool. Turns a photograph into a 2-level ordered-dither bitmap.",
         "video": {
-          "poster": "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto,w_1280/screen--16x9--1280--dark.png",
+          "poster": "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto,w_960/screen--16x9--1280--dark.png",
           "src": "https://res.cloudinary.com/monospaced/video/upload/screen--16x9--1280.mp4",
           "width": 1280,
           "height": 720
@@ -34,7 +34,7 @@
         "href": "https://hackneyshowroom.com",
         "body": "Latest client work. A system the client's team runs themselves, handed over with documentation and training.",
         "video": {
-          "poster": "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/hackney-showroom--16x9--1280--poster.jpg",
+          "poster": "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto,w_960/hackney-showroom--16x9--1280--poster.jpg",
           "src": "https://res.cloudinary.com/monospaced/video/upload/hackney-showroom--16x9--1280.mp4",
           "width": 1280,
           "height": 720
