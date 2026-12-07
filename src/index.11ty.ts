@@ -50,7 +50,12 @@ const HERO_SOURCES = [
     media: "(width <= 960px) and (height <= 640px)",
     ...heroExport("3x2--960"),
   },
-  { media: "(width <= 1280px) and (height <= 853px)", ...heroExport("3x2") },
+  {
+    // 1280 by 853, but allowed up to a quarter larger so most laptops get
+    // it: it is the largest landscape export that still opens on the intro.
+    media: "(width <= 1600px) and (height <= 1067px)",
+    ...heroExport("3x2"),
+  },
   {
     media: "(width <= 1920px) and (height <= 1280px)",
     ...heroExport("3x2--1920", { lead: false }),
