@@ -18,9 +18,8 @@ verbatim into the build.
   `@monospaced/set-markdown`
 - `src/notes/*.md` — notes
 - `src/styles.css`, `src/scripts/index.js` — site styles and client script
-- `logos/` — client logos for the homepage: the sources, their measurements,
-  and `row/`, the sized set the build reads, written by
-  `scripts/logo-soup.mjs`
+- `logos/` — client logos for the homepage, sized as a set and inlined by
+  the build
 - `scripts/adaptive-svg.mjs` — builds an adaptive still from a light and a
   dark image
 - `src/v1/` — static v1 archive, passthrough-copied to `/v1/`

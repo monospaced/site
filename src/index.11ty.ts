@@ -147,13 +147,13 @@ const renderProjects = ({ projects }: HomeData): string =>
       .join("")}</ul>`,
   });
 
-/* A sized logo, inlined so it takes the text color. The sizing script
-   (scripts/logo-soup.mjs) gives every logo in `logos/row/` the same height
-   and its own width, so they balance in a row at one shared block size. The
-   name is given as text beside it, so the drawing itself is hidden from
-   assistive tech. */
+/* A client logo, inlined so it takes the text color. The files in `logos/`
+   are sized as a set: each viewBox has the same height and its own width,
+   with space around the artwork that sets its size and optical centre, so
+   they balance in a row at one shared block size. The name is given as text
+   beside it, so the drawing itself is hidden from assistive tech. */
 const renderClientLogo = (logo: string): string =>
-  readFileSync(join(process.cwd(), "logos", "row", `${logo}.svg`), "utf8")
+  readFileSync(join(process.cwd(), "logos", `${logo}.svg`), "utf8")
     .replace(/<title>[^<]*<\/title>/, "")
     .replace('role="img"', `aria-hidden="true" id="home-client-${logo}"`);
 
