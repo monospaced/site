@@ -27,38 +27,35 @@ export interface NotesIndexData {
   title: string;
 }
 
-/* The banner: a Screen-treated photograph, full bleed. Its ratio changes
-   with the viewport (see `.notes-banner` in styles.css), and each ratio has
-   its own export, sized to keep the dot between about 1 and 2 CSS px. */
+/* The banner: a Screen-treated photograph, full bleed, and still, so the
+   list under it is quiet to read. Its ratio changes with the viewport (see
+   `.notes-banner` in styles.css), and each ratio has its own export, sized
+   to keep the dot between about 1 and 2 CSS px. */
 const BANNER_BASE =
   "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan";
 
-const bannerExport = (name: string, options?: { lead?: boolean }) =>
-  screenExport(BANNER_BASE, name, options);
+/* The adaptive still of an export: one file that holds both themes. */
+const bannerStill = (name: string) =>
+  screenExport(BANNER_BASE, name).stillSrc;
 
 // The breakpoints match the ratio changes in styles.css, with one extra
-// step inside 16:9 and one inside 4:1 where the export size changes. The
-// exports at 1920 and up open on the loop (see _lib/screen.ts).
+// step inside 16:9 and one inside 4:1 where the export size changes.
 const BANNER_SOURCES = [
-  { media: "(width < 480px)", ...bannerExport("16x9--640") },
-  { media: "(width < 768px)", ...bannerExport("16x9--960") },
-  { media: "(width < 1280px)", ...bannerExport("21x9") },
-  { media: "(width < 1536px)", ...bannerExport("3x1--1920", { lead: false }) },
-  { media: "(width < 1920px)", ...bannerExport("4x1--1920", { lead: false }) },
+  { media: "(width < 480px)", srcSet: bannerStill("16x9--640") },
+  { media: "(width < 768px)", srcSet: bannerStill("16x9--960") },
+  { media: "(width < 1280px)", srcSet: bannerStill("21x9") },
+  { media: "(width < 1536px)", srcSet: bannerStill("3x1--1920") },
+  { media: "(width < 1920px)", srcSet: bannerStill("4x1--1920") },
 ];
-
-const BANNER_FALLBACK = bannerExport("4x1--2560", { lead: false });
 
 const renderBanner = (): string =>
   renderSetImage({
     adaptive: true,
     alt: "",
     fit: "cover",
-    leadSrc: BANNER_FALLBACK.leadSrc,
     priority: true,
     sources: BANNER_SOURCES,
-    src: BANNER_FALLBACK.srcSet,
-    stillSrc: BANNER_FALLBACK.stillSrc,
+    src: bannerStill("4x1--2560"),
   });
 
 /* A row matches a project on the homepage: the linked title, then the
@@ -92,7 +89,6 @@ export default class NotesIndex {
     // the index overrides it, along with its filename-derived permalink.
     return {
       layout: "base.11ty.ts",
-      motion: true,
       permalink: "/notes/",
       title: "Notes",
     };
