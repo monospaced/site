@@ -1,7 +1,6 @@
 import {
   renderSetBox,
   renderSetContainer,
-  renderSetDivider,
   renderSetInline,
   renderSetLightswitch,
   renderSetLink,
@@ -143,52 +142,50 @@ const renderFooterLinks = (links: FooterLink[]): string =>
 const buildFooter = (footer: FooterData, site: SiteData): string =>
   renderSetContainer({
     maxInlineSize: "none",
-    children:
-      renderSetDivider({ tone: "brand" }) +
-      renderSetBox({
-        paddingBlock: "sm",
-        paddingInline: "none",
-        children: renderSetInline({
-          justify: "between",
-          align: "end",
-          children:
-            renderSetStack({
-              as: "ul",
-              gap: "none",
-              children: renderFooterLinks(footer.links),
-            }) +
-            renderSetInline({
-              align: "end",
-              gap: "sm",
-              children:
-                renderSetStack({
-                  align: "end",
-                  gap: "none",
-                  children:
-                    renderSetLink({
-                      href: footer.legal.link.href,
-                      label: footer.legal.link.label,
-                      size: "sm",
-                      tone: "neutral",
-                    }) +
-                    renderSetText({
-                      as: "p",
-                      children: `© ${CURRENT_YEAR} ${site.organization}`,
-                      size: "xs",
-                      tone: "muted",
-                    }),
-                }) +
-                `<a href="/" style="margin-bottom: var(--set-spacing-vertical-400);">${renderSetLogo(
-                  {
-                    label: site.organization,
-                    size: "lg",
+    children: renderSetBox({
+      paddingBlock: "sm",
+      paddingInline: "none",
+      children: renderSetInline({
+        justify: "between",
+        align: "end",
+        children:
+          renderSetStack({
+            as: "ul",
+            gap: "none",
+            children: renderFooterLinks(footer.links),
+          }) +
+          renderSetInline({
+            align: "end",
+            gap: "sm",
+            children:
+              renderSetStack({
+                align: "end",
+                gap: "none",
+                children:
+                  renderSetLink({
+                    href: footer.legal.link.href,
+                    label: footer.legal.link.label,
+                    size: "sm",
                     tone: "neutral",
-                    variant: "graphic",
-                  },
-                )}</a>`,
-            }),
-        }),
+                  }) +
+                  renderSetText({
+                    as: "p",
+                    children: `© ${CURRENT_YEAR} ${site.organization}`,
+                    size: "xs",
+                    tone: "muted",
+                  }),
+              }) +
+              `<a href="/" style="margin-bottom: var(--set-spacing-vertical-400);">${renderSetLogo(
+                {
+                  label: site.organization,
+                  size: "lg",
+                  tone: "neutral",
+                  variant: "graphic",
+                },
+              )}</a>`,
+          }),
       }),
+    }),
   });
 
 const renderBasePage = (data: BasePageData): string => {
