@@ -1,5 +1,3 @@
-Monospaced is a trading name of Monospaced Limited, registered in England and Wales with company number 17346275. Registered office: 71–75 Shelton Street, London WC2H 9JQ, United Kingdom.
-
 ## Privacy
 
 Monospaced is the data controller for the personal data described in this notice,

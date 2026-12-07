@@ -1,11 +1,11 @@
-Monospaced is the independent UI consultancy of [Scott Boyle](https://scottboyle.uk),
-a principal design engineer and senior front-end developer with 20+ years' experience
-at the intersection of brand, design and technology.
+Monospaced is the independent consultancy of Scott Boyle,
+a design systems specialist with 20+ years' experience
+at the intersection of brand, product and engineering.
 
-First established in 2007, Monospaced spent fifteen years delivering front-end and UI
+First established in 2007, Monospaced spent 15 years delivering front-end and UI
 work for agencies, startups and large organisations including Thomson Reuters, Just Eat
-and BT. From 2020 to 2026, Scott co-owned [Measured](https://measured.co), a digital
-product consultancy, before relaunching Monospaced as an independent practice.
+and BT. From 2020, Scott co-owned and ran [Measured](https://measured.co), a digital
+product consultancy, before relaunching Monospaced in 2026.
 
 Monospaced takes its name from the fixed-width typefaces used in computer terminals and code editors.
 

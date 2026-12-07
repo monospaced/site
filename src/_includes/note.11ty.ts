@@ -15,9 +15,10 @@ import { isoDate } from "../_lib/dates";
 export interface NoteData {
   /** Rendered Markdown body. */
   content: string;
-  /** Published date. */
-  date: Date | string;
-  summary: string;
+  /** Published date; pages that aren't notes, such as Legal, have none. */
+  date?: Date | string;
+  /** One-sentence standfirst; rendered only when present. */
+  summary?: string;
   title: string;
   /** Revised date; rendered only when present. */
   updated?: Date | string;
@@ -36,20 +37,21 @@ export default class Note {
   }
 
   render(data: NoteData): string {
-    const dates =
-      renderTime(data.date) +
-      (data.updated ? ` | Updated: ${renderTime(data.updated)}` : "");
+    const dates = data.date
+      ? renderTime(data.date) +
+        (data.updated ? ` | Updated: ${renderTime(data.updated)}` : "")
+      : "";
 
     return renderSetContainer({
       maxInlineSize: "default",
       children: renderSetBox({
-        paddingBlock: "xl",
+        paddingBlock: "lg",
         paddingInline: "none",
         responsive: true,
         children: renderSetGrid({
           children: renderSetGridItem({
-            colSpan: 8,
-            colStart: 3,
+            colSpan: 10,
+            colStart: 2,
             children: renderSetStack({
               gap: "md",
               responsive: true,
@@ -63,18 +65,22 @@ export default class Note {
                       size: "2xl",
                       children: data.title,
                     }) +
-                    renderSetText({
-                      as: "p",
-                      monospaced: true,
-                      size: "sm",
-                      children: dates,
-                    }) +
-                    renderSetText({
-                      as: "p",
-                      responsive: true,
-                      size: "lg",
-                      children: data.summary,
-                    }),
+                    (dates
+                      ? renderSetText({
+                          as: "p",
+                          monospaced: true,
+                          size: "sm",
+                          children: dates,
+                        })
+                      : "") +
+                    (data.summary
+                      ? renderSetText({
+                          as: "p",
+                          responsive: true,
+                          size: "lg",
+                          children: data.summary,
+                        })
+                      : ""),
                 })}</header>` +
                 renderSetDivider({
                   tone: "brand",

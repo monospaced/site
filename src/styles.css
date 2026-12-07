@@ -3,49 +3,377 @@
    cannot read custom properties. */
 
 /* The sticky header would otherwise cover targets of in-page anchor
-   navigation; keep scrolled-to headings below it. Sized to the header's
-   block size, which nothing exposes as a token yet. */
+   navigation; keep scrolled-to headings below it. The header's real block
+   size (4.5rem: its box's padding around the logo) plus a default vertical
+   step, written literally because Set's tokens aren't in scope on the root
+   element. */
 html {
-  scroll-padding-block-start: 5.625rem;
+  scroll-padding-block-start: 6rem;
 }
 
-/* Header utility cluster: nav before lightswitch in the DOM. Mobile-first —
-   the base rule reverses the row so the collapsed nav expander sits in the
-   top corner; from tablet up (48em, --set-breakpoint-tablet) it restores
-   DOM order with a wider gap. Candidate for promotion to Set as Inline
-   `reverse: "belowTablet"` if it proves out. */
-.site-header-utilities {
-  align-items: center;
-  display: flex;
-  flex-direction: row-reverse;
-  gap: var(--set-spacing-horizontal-400);
-}
+/* The header logo fills this link, which gives it the Logo's own sizes:
+   medium below the mobile breakpoint and large from there up. On the
+   narrowest screens it scales down with the viewport, so the logo, the nav
+   and the switches still share one row at 320px. */
+:where(.set) .site-header-logo {
+  block-size: min(var(--set-spacing-vertical-775), 8.25vi);
 
-@media (width >= 48em) {
-  .site-header-utilities {
-    flex-direction: row;
-    gap: calc(var(--set-typography-metric-default-cell-width) * 2);
+  @media (width >= 24em) {
+    block-size: var(--set-spacing-vertical-800);
   }
 }
 
-.hero-logo {
-  display: none;
-  inset: 0;
-  place-items: center;
-  position: absolute;
+/* The motion switch's wrapper: hidden until the script runs, and under
+   reduced motion, where nothing moves. */
+:where(.set) .site-motion {
+  display: flex;
 
-  & > div {
-    inline-size: 38.2%;
-    margin-block-start: -20%;
-    /* stylelint-disable-next-line scale-unlimited/declaration-strict-value */
-    opacity: 0.84;
+  &[hidden] {
+    display: none;
+  }
 
-    @media (width >= 30em) {
-      margin-block-start: -7%;
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* Homepage header. Set's header is transparent there, so this draws the
+   background and bottom border behind it: absent over the hero, faded in
+   once the hero's logo has gone, along with the header's own logo. The logo
+   keeps its space, so nothing shifts. Without scripting the header is
+   always solid. */
+:where(.set) .site-header[data-hero] {
+  &::before {
+    background-color: var(--set-color-background-default);
+    border-block-end: var(--set-layout-border-width-default) solid
+      var(--set-color-border-subtle);
+    content: "";
+    inset: 0;
+    position: absolute;
+    transition: opacity var(--set-motion-duration-150)
+      var(--set-motion-easing-ease-out);
+    z-index: -1;
+  }
+
+  .site-header-logo {
+    transition:
+      opacity var(--set-motion-duration-150) var(--set-motion-easing-ease-out),
+      visibility var(--set-motion-duration-150);
+  }
+
+  /* Over the hero image the nav is bold, so its small text holds up against
+     the light image. It inherits the weight from here. */
+  &[data-hero="top"] {
+    font-weight: var(--set-typography-font-weight-bold);
+  }
+
+  @media (scripting: enabled) {
+    &[data-hero="top"]::before {
+      opacity: 0;
     }
+
+    &[data-hero="top"] .site-header-logo {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+/* The hero runs up behind the see-through header, so the image fills the
+   viewport. The offset is the header's real block size: its box's `sm` block
+   padding around the `lg` logo's block size. That is taller than Set's
+   header-size token, which only sets a minimum, so the token can't be used
+   here. */
+:where(.set) .home-hero-bleed {
+  margin-block-start: calc(
+    -1 *
+      (
+        2 * var(--set-spacing-vertical-600) +
+          var(--set-spacing-vertical-800)
+      )
+  );
+}
+
+/* A poster: the logo centred on the image, and one small line centred at
+   the foot. The equal rows above and below keep the logo at the true
+   centre. */
+:where(.set) .home-hero {
+  display: grid;
+  grid-template: 1fr auto 1fr / minmax(0, 1fr);
+  min-block-size: 100svb;
+
+  .lead {
+    grid-row: 1;
+  }
+
+  /* The page's h1, at body size and bold so it holds up over the image. */
+  .strapline {
+    color: var(--set-color-foreground-default);
+    font: var(--set-typography-text-body-md-font);
+    font-stretch: var(--set-typography-text-body-md-font-stretch);
+    font-variation-settings: var(
+      --set-typography-font-variation-settings-default
+    );
+    font-weight: var(--set-typography-font-weight-bold);
+    grid-row: 3;
+    margin-block: 0;
+    padding-block-end: var(--set-typography-leading-750);
+    place-self: end center;
+    text-align: center;
+  }
+
+  .logo {
+    grid-row: 2;
+    inline-size: 84%;
+    place-self: center;
 
     @media (width >= 48em) {
-      margin-block-start: 0;
+      inline-size: 61.8%;
     }
+  }
+}
+
+/* A titled section: the title in the first four columns and the body in
+   the rest, stacked below the notebook breakpoint (see _lib/section.ts).
+   Set's Grid can't stand in: it answers to its container, not the
+   viewport. */
+:where(.set) .site-section {
+  display: grid;
+  gap: var(--set-spacing-vertical-700) var(--set-layout-grid-gap-md);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  .label,
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  @media (width >= 64em) {
+    .label {
+      grid-column: 1 / span 4;
+    }
+
+    .body {
+      grid-column: 5 / -1;
+    }
+  }
+}
+
+/* The portrait, 174px square (29 lines of the 6px grid), then the copy.
+   From tablet up the first paragraph sits beside the portrait. Its five
+   lines of type are 150px deep, so the portrait runs 24px past them: the
+   same as the gap from the portrait to the next paragraph. That is as large
+   as the portrait can be before the pair looks loose, and it depends on the
+   paragraph staying at five lines. The whole block keeps to the copy's
+   measure, which is in ems of the body font, so the first paragraph ends
+   where the others do. */
+:where(.set) .home-about {
+  display: grid;
+  font: var(--set-typography-text-body-md-font);
+  font-variation-settings: var(
+    --set-typography-font-variation-settings-default
+  );
+  max-inline-size: var(--set-typography-measure-default);
+  row-gap: var(--set-spacing-vertical-700);
+
+  .intro {
+    display: grid;
+    gap: var(--set-spacing-vertical-700) var(--set-spacing-horizontal-700);
+
+    @media (width >= 48em) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+
+  .portrait {
+    inline-size: calc(29 * var(--set-spacing-vertical-400));
+  }
+}
+
+/* The projects: one column, then two from tablet up, with the first
+   across both. */
+:where(.set) .home-projects {
+  display: grid;
+  gap: var(--set-spacing-vertical-800) var(--set-layout-grid-gap-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (width >= 48em) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-lead] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A single line of logos that scrolls steadily, clipped at the viewport's
+   edges. The logos share a block size and are evenly spaced. */
+:where(.set) .home-clients {
+  /* The space between logos. */
+  --home-clients-gap: var(--set-spacing-horizontal-900);
+
+  color: var(--set-color-foreground-prose);
+  overflow: clip;
+  padding-block: var(--set-spacing-vertical-700);
+
+  @media (width >= 64em) {
+    padding-block: var(--set-spacing-vertical-800);
+  }
+
+  /* Three lists side by side. One loop moves the track by one list, so it
+     repeats without a gap. */
+  .track {
+    animation: home-clients-scroll calc(12 * var(--set-motion-duration-3000))
+      linear infinite;
+    display: flex;
+    inline-size: max-content;
+
+    &:dir(rtl) {
+      animation-name: home-clients-scroll-rtl;
+    }
+  }
+
+  /* The space after the last logo matches the space between logos, so the
+     two lists meet evenly. */
+  .list {
+    display: flex;
+    gap: var(--home-clients-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    padding-inline-end: var(--home-clients-gap);
+  }
+
+  .item {
+    flex: none;
+  }
+
+  /* Nine lines of the 6px grid deep, which sets the line's block size. */
+  .item svg {
+    block-size: calc(9 * var(--set-spacing-vertical-400));
+    display: block;
+    fill: currentcolor;
+    inline-size: auto;
+  }
+
+  /* The still: one list, wrapped and centred, with a container's side
+     margins. */
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+      display: block;
+      inline-size: auto;
+    }
+
+    .list {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: var(--set-spacing-vertical-500)
+        var(--set-layout-container-gutter-default);
+      row-gap: var(--set-spacing-vertical-500);
+
+      /* Evens out the rows where supported. */
+      @supports (flex-wrap: wrap balance) {
+        flex-wrap: wrap balance;
+      }
+    }
+
+    .list[aria-hidden] {
+      display: none;
+    }
+  }
+
+  /* The same still, while motion is paused with the motion switch. */
+  :root[data-motion="off"] & {
+    .track {
+      animation: none;
+      display: block;
+      inline-size: auto;
+    }
+
+    .list {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: var(--set-spacing-vertical-500)
+        var(--set-layout-container-gutter-default);
+      row-gap: var(--set-spacing-vertical-500);
+
+      /* Evens out the rows where supported. */
+      @supports (flex-wrap: wrap balance) {
+        flex-wrap: wrap balance;
+      }
+    }
+
+    .list[aria-hidden] {
+      display: none;
+    }
+  }
+}
+
+@keyframes home-clients-scroll {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+@keyframes home-clients-scroll-rtl {
+  to {
+    transform: translateX(calc(100% / 3));
+  }
+}
+
+/* The contact details close the About section, across the full body
+   column. */
+:where(.set) .home-contact {
+  margin-block-start: var(--set-spacing-vertical-800);
+  padding-block-end: var(--set-spacing-vertical-700);
+
+  /* None from notebook up: the section's own padding is enough. */
+  @media (width >= 64em) {
+    padding-block-end: 0;
+  }
+}
+
+/* The notes index: the list keeps to the copy's measure, which is in ems
+   of the body font. */
+:where(.set) .notes-list {
+  font: var(--set-typography-text-body-md-font);
+  font-variation-settings: var(
+    --set-typography-font-variation-settings-default
+  );
+  max-inline-size: var(--set-typography-measure-default);
+  padding-block-end: var(--set-spacing-vertical-700);
+
+  /* None from notebook up: the section's own padding is enough. */
+  @media (width >= 64em) {
+    padding-block-end: 0;
+  }
+}
+
+/* The notes banner sits right under the header and bleeds to the
+   page's edges, through the container's gutter. Its ratio widens as the
+   viewport does, so it never grows too deep: 16:9 on phones, 21:9 from
+   tablet, 3:1 from laptop, 4:1 from widescreen. The wide container stops
+   growing at the desktop breakpoint, so from there the banner is as wide as
+   the viewport instead. */
+:where(.set) .notes-banner {
+  aspect-ratio: 16 / 9;
+  margin-inline: calc(-1 * var(--set-layout-container-gutter-default));
+
+  @media (width >= 48em) {
+    aspect-ratio: 21 / 9;
+  }
+
+  @media (width >= 80em) {
+    aspect-ratio: 3 / 1;
+  }
+
+  @media (width >= 90em) {
+    margin-inline: calc(50% - 50vi);
+  }
+
+  @media (width >= 96em) {
+    aspect-ratio: 4 / 1;
   }
 }

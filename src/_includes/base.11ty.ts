@@ -16,6 +16,7 @@ import {
 } from "@monospaced/set-core";
 
 import { brandIcons } from "../_lib/icons";
+import { MOTION_STORAGE_KEY, renderMotionButton } from "../_lib/motion";
 import type { FooterData, FooterLink, NavData, SiteData } from "../_lib/types";
 
 // Stamped at build time; the footer copyright year refreshes on each build.
@@ -31,6 +32,9 @@ export interface BasePageData {
   /** Per-page meta description; falls back to the site description. */
   description?: string;
   footer: FooterData;
+  /** The page has content that moves by itself, so the header offers the
+      motion switch. */
+  motion?: boolean;
   nav: NavData;
   /** Per-page social preview image; falls back to the site-wide default. */
   ogImage?: string;
@@ -59,47 +63,68 @@ const navCurrent = (
 
 const buildNav = (nav: NavData, currentUrl?: string): string =>
   renderSetNav({
-    collapsible: "belowTablet",
-    contentId: "site-nav",
-    expanderLabel: "Menu",
-    expanderPosition: "end",
     items: nav.map((item) => ({
       current: navCurrent(item.href, currentUrl),
       href: item.href,
       label: item.label,
     })),
     label: "Primary",
-    size: "sm",
+    size: "md",
   });
 
+/* The motion switch (see _lib/motion.ts) in a wrapper, which carries what
+   Button has no prop for: hidden until the script runs, and hidden under
+   reduced motion, where nothing moves. On a page where nothing moves it is
+   disabled, so the header keeps the same controls on every page. */
+const buildMotionSwitch = (enabled: boolean): string =>
+  `<span class="site-motion" hidden>${renderMotionButton({
+    disabled: !enabled,
+    paused: false,
+  })}</span>`;
+
+/* On the homepage the header sits over the hero, which carries the logo:
+   it starts see-through with its own logo hidden, then gains its background
+   and logo once the hero's logo has scrolled away (see scripts/index.js and
+   styles.css). */
 const buildHeader = (
   nav: NavData,
   site: SiteData,
+  home: boolean,
   currentUrl?: string,
+  motion?: boolean,
 ): string =>
-  renderSetBox({
+  `<div class="site-header"${home ? ' data-hero="top"' : ""}>${renderSetBox({
+    background: home ? "transparent" : "default",
     paddingBlock: "sm",
     paddingInline: "none",
     children: renderSetContainer({
-      maxInlineSize: "wide",
+      maxInlineSize: "none",
       children: renderSetInline({
         gap: "sm",
         justify: "between",
-        children: [
-          `<a href="/">${renderSetLogo({
-            animated: currentUrl === "/",
+        children:
+          `<a class="site-header-logo" href="/">${renderSetLogo({
+            animated: home,
             label: site.organization,
-            size: "md",
+            size: "fill",
             tone: "neutral",
-          })}</a>`,
-          `<div class="site-header-utilities">${[
-            buildNav(nav, currentUrl),
-            renderSetLightswitch({ size: "md" }),
-          ].join("")}</div>`,
-        ].join(""),
+          })}</a>` +
+          renderSetInline({
+            gap: "xs",
+            nowrap: true,
+            children:
+              buildNav(nav, currentUrl) +
+              renderSetInline({
+                gap: "2xs",
+                nowrap: true,
+                children:
+                  renderSetLightswitch({ size: "lg" }) +
+                  buildMotionSwitch(motion === true),
+              }),
+          }),
       }),
     }),
-  });
+  })}</div>`;
 
 const renderFooterLinks = (links: FooterLink[]): string =>
   links
@@ -117,7 +142,7 @@ const renderFooterLinks = (links: FooterLink[]): string =>
 
 const buildFooter = (footer: FooterData, site: SiteData): string =>
   renderSetContainer({
-    maxInlineSize: "wide",
+    maxInlineSize: "none",
     children:
       renderSetDivider({ tone: "brand" }) +
       renderSetBox({
@@ -168,15 +193,20 @@ const buildFooter = (footer: FooterData, site: SiteData): string =>
 
 const renderBasePage = (data: BasePageData): string => {
   const { footer, nav, site } = data;
+  const home = data.page?.url === "/";
 
+  // Every page has a brand header over a neutral page. The homepage header
+  // draws its own background and border, so they can fade in together.
   const page = renderSetPage({
     centerMain: data.centerMain,
     children: data.content ?? "",
     footer: buildFooter(footer, site),
-    header: buildHeader(nav, site, data.page?.url),
-    headerBorder: "scroll",
-    headerSize: "sm",
+    header: buildHeader(nav, site, home, data.page?.url, data.motion),
+    headerBackground: home ? "transparent" : "default",
+    headerBorder: home ? undefined : "always",
+    headerSize: "md",
     headerSticky: "always",
+    headerSurface: "brandSubtle",
   });
 
   /* Stamps a stored lightswitch override onto the root before its content
@@ -186,6 +216,14 @@ const renderBasePage = (data: BasePageData): string => {
   const themeBootstrap = `<script>try{var t=localStorage.getItem(${JSON.stringify(
     SET_LIGHTSWITCH_STORAGE_KEY,
   )});if(t==="light"||t==="dark")document.currentScript.closest(".set").setAttribute("data-set-theme",t)}catch(e){}</script>`;
+
+  /* Stamps a stored motion choice onto the document before it paints, so
+     paused motion never starts. */
+  const motionBootstrap = data.motion
+    ? `<script>try{if(localStorage.getItem(${JSON.stringify(
+        MOTION_STORAGE_KEY,
+      )})==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>`
+    : "";
 
   const root = renderSetRoot({
     appOverscrollBehavior: "none",
@@ -238,7 +276,7 @@ const renderBasePage = (data: BasePageData): string => {
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/set-core.css">
 <link rel="stylesheet" href="/styles.css">
-</head>
+${motionBootstrap}</head>
 <body>${root}<script type="module" src="/assets/main.js"></script></body>
 </html>`;
 };

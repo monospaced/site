@@ -1,12 +1,5 @@
 import { readFileSync } from "node:fs";
 
-import {
-  renderSetBox,
-  renderSetContainer,
-  renderSetHeading,
-  renderSetProse,
-  renderSetStack,
-} from "@monospaced/set-core";
 import { processMarkdown } from "@monospaced/set-markdown";
 
 const proseMarkdown = readFileSync(
@@ -14,38 +7,21 @@ const proseMarkdown = readFileSync(
   "utf8",
 );
 
+// Legal uses the article layout: the title, the company details as the
+// standfirst, then the copy as prose. It has no date, so the layout leaves
+// that out.
 export default class Legal {
   data() {
     return {
-      layout: "base.11ty.ts",
+      layout: "note.11ty.ts",
       permalink: "/legal/",
+      summary:
+        "Monospaced is a trading name of Monospaced Limited, registered in England and Wales with company number 17346275. Registered office: 71–75 Shelton Street, London WC2H 9JQ, United Kingdom.",
       title: "Legal",
     };
   }
 
-  render(data: { title: string }): string {
-    return renderSetContainer({
-      maxInlineSize: "default",
-      children: renderSetBox({
-        paddingBlock: "2xl",
-        paddingInline: "none",
-        responsive: true,
-        children: renderSetStack({
-          responsive: true,
-          children:
-            renderSetHeading({
-              level: 1,
-              opticalAlign: true,
-              responsive: true,
-              size: "4xl",
-              children: data.title,
-            }) +
-            renderSetProse({
-              responsive: true,
-              children: processMarkdown(proseMarkdown),
-            }),
-        }),
-      }),
-    });
+  render(): string {
+    return processMarkdown(proseMarkdown);
   }
 }
