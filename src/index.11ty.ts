@@ -29,7 +29,8 @@ import type { HomeData, HomeProject, SiteData } from "./_lib/types";
 const HERO_BASE =
   "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan";
 
-const heroExport = (name: string) => screenExport(HERO_BASE, name);
+const heroExport = (name: string, options?: { lead?: boolean }) =>
+  screenExport(HERO_BASE, name, options);
 
 const HERO_SOURCES = [
   {
@@ -43,7 +44,8 @@ const HERO_SOURCES = [
       "(orientation: portrait) and (width <= 960px) and (height <= 1200px)",
     ...heroExport("4x5--960"),
   },
-  { media: "(orientation: portrait)", ...heroExport("4x5") },
+  // From here up the 4:5 crop is 2 megapixels, so it opens on the loop.
+  { media: "(orientation: portrait)", ...heroExport("4x5", { lead: false }) },
   {
     media: "(width <= 960px) and (height <= 640px)",
     ...heroExport("3x2--960"),
@@ -51,12 +53,12 @@ const HERO_SOURCES = [
   { media: "(width <= 1280px) and (height <= 853px)", ...heroExport("3x2") },
   {
     media: "(width <= 1920px) and (height <= 1280px)",
-    ...heroExport("3x2--1920"),
+    ...heroExport("3x2--1920", { lead: false }),
   },
 ];
 
 /* The largest landscape export, for anything the sources don't match. */
-const HERO_FALLBACK = heroExport("3x2--2560");
+const HERO_FALLBACK = heroExport("3x2--2560", { lead: false });
 
 /* The hero is the logo on the image, with one small line saying what
    Monospaced is. That line is the page's h1, set at body size. The empty lead
