@@ -33,19 +33,21 @@ export interface NotesIndexData {
 const BANNER_BASE =
   "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan";
 
-const bannerExport = (name: string) => screenExport(BANNER_BASE, name);
+const bannerExport = (name: string, options?: { lead?: boolean }) =>
+  screenExport(BANNER_BASE, name, options);
 
 // The breakpoints match the ratio changes in styles.css, with one extra
-// step inside 16:9 and one inside 4:1 where the export size changes.
+// step inside 16:9 and one inside 4:1 where the export size changes. The
+// exports at 1920 and up open on the loop (see _lib/screen.ts).
 const BANNER_SOURCES = [
   { media: "(width < 480px)", ...bannerExport("16x9--640") },
   { media: "(width < 768px)", ...bannerExport("16x9--960") },
   { media: "(width < 1280px)", ...bannerExport("21x9") },
-  { media: "(width < 1536px)", ...bannerExport("3x1--1920") },
-  { media: "(width < 1920px)", ...bannerExport("4x1--1920") },
+  { media: "(width < 1536px)", ...bannerExport("3x1--1920", { lead: false }) },
+  { media: "(width < 1920px)", ...bannerExport("4x1--1920", { lead: false }) },
 ];
 
-const BANNER_FALLBACK = bannerExport("4x1--2560");
+const BANNER_FALLBACK = bannerExport("4x1--2560", { lead: false });
 
 const renderBanner = (): string =>
   renderSetImage({
