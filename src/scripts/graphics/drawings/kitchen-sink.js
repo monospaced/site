@@ -14,12 +14,10 @@
  */
 import { cyanOn, ground, inset } from "../frame.js";
 
-// The samples, row by row, arranged by eye as a composition of shapes and
-// colour, not in the note's order: a full row across the top, the open
-// samples spread below it, and the table's cyan set diagonally across the
-// centre from the magenta chip. Content is drawn as blocks, so it is all
-// written as x, figures included: only its case and its count matter. A
-// digit left in is syntax, a list's counter or a footnote's number.
+// The samples, row by row, ordered by eye, not as the note has them.
+// Content is drawn as blocks, so it is all written as x, figures included:
+// only its case and its count matter. A digit left in is syntax, a list's
+// counter or a footnote's number.
 const SAMPLES = [
   // Footnotes.
   [
@@ -128,7 +126,6 @@ const ASCENT = 0.956;
 const CAP_HEIGHT = 0.68;
 const CELL_HEIGHT = 1.2;
 const X_HEIGHT = 0.5;
-// The weight the marks are set in.
 const WEIGHT = 500;
 // The colour named in the samples, drawn as a chip.
 const CHIP = "hotpink";

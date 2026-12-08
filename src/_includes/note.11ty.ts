@@ -75,8 +75,6 @@ export default class Note {
                 `<header>${renderSetStack({
                   gap: "md",
                   children:
-                    // The dates belong to the title, so they sit closer to
-                    // it than the rest of the header does.
                     (dates
                       ? renderSetStack({
                           gap: "xs",
