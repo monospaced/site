@@ -374,3 +374,28 @@ html {
     aspect-ratio: 4 / 1;
   }
 }
+
+/* A note's drawn graphic: a poster at a social card's ratio, 1200 by 630,
+   in place of the divider under the note's header. The background holds
+   the frame until the first draw. */
+:where(.set) .site-graphic {
+  aspect-ratio: 1200 / 630;
+  background-color: var(--set-color-background-subtle);
+  forced-color-adjust: none;
+
+  canvas {
+    block-size: 100%;
+    display: block;
+    inline-size: 100%;
+  }
+}
+
+/* The divider the graphic replaces, shown only when the graphic can't be
+   drawn and its frame is hidden. */
+:where(.set) .site-graphic-fallback {
+  display: none;
+
+  .site-graphic[hidden] + & {
+    display: block;
+  }
+}

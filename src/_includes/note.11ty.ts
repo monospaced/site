@@ -11,12 +11,21 @@ import {
 } from "@monospaced/set-core";
 
 import { isoDate } from "../_lib/dates";
+import { type NoteGraphic, renderGraphic } from "../_lib/graphic";
 
 export interface NoteData {
   /** Rendered Markdown body. */
   content: string;
   /** Published date; pages that aren't notes, such as Legal, have none. */
   date?: Date | string;
+  /** A drawn graphic, shown in place of the divider under the header. */
+  graphic?: NoteGraphic;
+  /** The card shown when the note is shared: an absolute URL, 1200 by 630.
+      For a note with a graphic, its canvas saved as an image. The base
+      layout reads it, and falls back to the site's own card. */
+  ogImage?: string;
+  /** Eleventy-supplied current page data. */
+  page?: { inputPath?: string };
   /** One-sentence standfirst; rendered only when present. */
   summary?: string;
   title: string;
@@ -42,6 +51,13 @@ export default class Note {
         (data.updated ? ` | Updated: ${renderTime(data.updated)}` : "")
       : "";
 
+    const title = renderSetHeading({
+      level: 1,
+      responsive: true,
+      size: "2xl",
+      children: data.title,
+    });
+
     return renderSetContainer({
       maxInlineSize: "default",
       children: renderSetBox({
@@ -59,20 +75,19 @@ export default class Note {
                 `<header>${renderSetStack({
                   gap: "md",
                   children:
-                    renderSetHeading({
-                      level: 1,
-                      responsive: true,
-                      size: "2xl",
-                      children: data.title,
-                    }) +
                     (dates
-                      ? renderSetText({
-                          as: "p",
-                          monospaced: true,
-                          size: "sm",
-                          children: dates,
+                      ? renderSetStack({
+                          gap: "xs",
+                          children:
+                            title +
+                            renderSetText({
+                              as: "p",
+                              monospaced: true,
+                              size: "sm",
+                              children: dates,
+                            }),
                         })
-                      : "") +
+                      : title) +
                     (data.summary
                       ? renderSetText({
                           as: "p",
@@ -82,9 +97,11 @@ export default class Note {
                         })
                       : ""),
                 })}</header>` +
-                renderSetDivider({
-                  tone: "brand",
-                }) +
+                (data.graphic
+                  ? renderGraphic(data.graphic, data.page?.inputPath ?? "Note")
+                  : renderSetDivider({
+                      tone: "brand",
+                    })) +
                 renderSetProse({
                   hangingPunctuation: "notebook",
                   responsive: true,

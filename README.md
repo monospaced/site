@@ -18,11 +18,32 @@ verbatim into the build.
   `@monospaced/set-markdown`
 - `src/notes/*.md` — notes
 - `src/styles.css`, `src/scripts/index.js` — site styles and client script
+- `src/scripts/graphics/` — the harness for a note's drawn graphic, and the
+  drawings (see below)
 - `logos/` — client logos for the homepage, sized as a set and inlined by
   the build
 - `scripts/adaptive-svg.mjs` — builds an adaptive still from a light and a
   dark image
 - `src/v1/` — static v1 archive, passthrough-copied to `/v1/`
+
+## Note graphics
+
+A note can show a drawn graphic in place of the divider under its header.
+Add a drawing at `src/scripts/graphics/drawings/<name>.js` (the harness in
+`src/scripts/graphics/index.js` documents its shape), then name it in the note's
+front matter:
+
+```yaml
+graphic:
+  name: kitchen-sink
+  alt: One sentence on what's in the picture.
+ogImage: https://res.cloudinary.com/monospaced/image/upload/…
+```
+
+The frame is 1200 by 630, a social card's ratio. For the note's card, save
+the image from the canvas, resize it to 1200 by 630, upload it and set
+`ogImage` to its URL. Without `ogImage` the note uses the site's own card.
+Drawings are stills: a note has no control to pause one that moves.
 
 ## Develop
 
