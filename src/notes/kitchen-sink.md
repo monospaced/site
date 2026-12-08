@@ -3,6 +3,10 @@ title: Kitchen sink
 summary: This is the first article, and it is about itself.
 date: 2026-09-17
 updated: 2026-09-18
+graphic:
+  name: kitchen-sink
+  alt: A specimen sheet of twelve Markdown samples, from headings and lists to a table and code, the words drawn as blocks and the marks around them set as type in cyan.
+ogImage: https://res.cloudinary.com/monospaced/image/upload/kitchen-sink--og.png
 ---
 
 This article contains all the [Markdown](https://www.markdownguide.org/basic-syntax/) elements and structures used by this site, with the copy to demonstrate them.
@@ -15,7 +19,7 @@ Links are coloured rather than underlined, until you hover. Visited links change
 
 _Emphasis_ is for stressed words (or when you just want _italics_), `code` is for anything a machine might read, ~~deleted~~ is for showing your working, and **bold** is used sparingly.
 
-Hex colours in `code` are displayed as colour chips: `#ff6aff`.
+Hex and named colours in `code` are displayed as colour chips: `hotpink` `#ff69b4`.
 
 [^1]: This is a footnote. It lives at the bottom of the article and links back to where it came from.
 

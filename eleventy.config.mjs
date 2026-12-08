@@ -51,6 +51,11 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date),
   );
 
+  // The scripts and styles aren't templates, so the dev server is told to
+  // rebuild when they change.
+  eleventyConfig.addWatchTarget("src/scripts/");
+  eleventyConfig.addWatchTarget("src/styles.css");
+
   eleventyConfig.addPassthroughCopy({
     "node_modules/@monospaced/set-assets/src/favicons": "assets/favicons",
     "node_modules/@monospaced/set-assets/src/fonts": "assets/fonts",
@@ -60,19 +65,35 @@ export default function (eleventyConfig) {
   // One script and one stylesheet. The stylesheet is the font faces, Set's
   // styles for the one brand the site renders, then the site's own. It sits
   // beside the fonts folder, so the font URLs are left as they are.
+  //
+  // The graphics harness is built apart, for the notes that have a graphic.
+  // It imports a drawing by name, so each file in its drawings folder
+  // becomes a chunk of its own, loaded only by the note that names it.
   eleventyConfig.on("eleventy.after", async () => {
-    await build({
-      entryPoints: {
-        "assets/main": "src/scripts/index.js",
-        "assets/styles": "src/styles.css",
-      },
+    const options = {
       outdir: "dist",
       bundle: true,
       minify: true,
       format: "esm",
-      external: ["*.woff2"],
       target: esbuildTarget,
-    });
+    };
+
+    await Promise.all([
+      build({
+        ...options,
+        entryPoints: {
+          "assets/main": "src/scripts/index.js",
+          "assets/styles": "src/styles.css",
+        },
+        external: ["*.woff2"],
+      }),
+      build({
+        ...options,
+        entryPoints: { "assets/graphics": "src/scripts/graphics/index.js" },
+        chunkNames: "assets/graphics/[name]-[hash]",
+        splitting: true,
+      }),
+    ]);
   });
 
   return {
