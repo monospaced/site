@@ -2,7 +2,7 @@
 title: Kitchen sink
 summary: This is the first article, and it is about itself.
 date: 2026-09-17
-updated: 2026-09-18
+updated: 2026-12-08
 graphic:
   name: kitchen-sink
   alt: A specimen sheet of twelve Markdown samples, from headings and lists to a table and code, the words drawn as blocks and the marks around them set as type in cyan.
@@ -94,7 +94,7 @@ export class KitchenSink extends Article {
     super({
       aboutItself: true,
       published: "2026-09-17",
-      revised: "2026-09-18",
+      revised: "2026-12-08",
       slug: "kitchen-sink",
     });
   }
