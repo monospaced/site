@@ -62,7 +62,7 @@ const renderBanner = (): string =>
    summary, with the date last. */
 const renderRow = (item: NoteItem): string =>
   `<li>${renderSetStack({
-    gap: "none",
+    gap: "xs",
     children:
       renderSetHeading({
         children: processMarkdownInline(`[${item.data.title}](${item.url})`),

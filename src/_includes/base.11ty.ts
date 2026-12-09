@@ -62,6 +62,10 @@ const navCurrent = (
 
 const buildNav = (nav: NavData, currentUrl?: string): string =>
   renderSetNav({
+    collapsible: "belowTablet",
+    contentId: "site-nav",
+    expanderLabel: "Menu",
+    expanderPosition: "end",
     items: nav.map((item) => ({
       current: navCurrent(item.href, currentUrl),
       href: item.href,
@@ -106,19 +110,13 @@ const buildHeader = (
             size: "fill",
             tone: "neutral",
           })}</a>` +
-          renderSetInline({
-            gap: "xs",
-            nowrap: true,
-            children:
-              buildNav(nav, currentUrl) +
-              renderSetInline({
-                gap: "2xs",
-                nowrap: true,
-                children:
-                  renderSetLightswitch({ size: "lg" }) +
-                  (motion ? buildMotionSwitch() : ""),
-              }),
-          }),
+          `<div class="site-header-utilities">${
+            buildNav(nav, currentUrl) +
+            `<div class="site-header-switches">${
+              renderSetLightswitch({ size: "lg" }) +
+              (motion ? buildMotionSwitch() : "")
+            }</div>`
+          }</div>`,
       }),
     }),
   })}</div>`;
@@ -267,6 +265,8 @@ const renderBasePage = (data: BasePageData): string => {
 <link href="/assets/favicons/favicon.svg" rel="icon" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="${attr(site.title)}" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="${attr(site.title)}: Notes" href="/notes/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="${attr(site.title)}: Links" href="/links/feed.xml">
 <link rel="preload" href="/assets/fonts/Berkeley Mono Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 ${motionBootstrap}</head>

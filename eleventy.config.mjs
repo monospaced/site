@@ -51,6 +51,27 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date),
   );
 
+  // Newest first, as the notes are.
+  eleventyConfig.addCollection("links", (collectionsApi) =>
+    collectionsApi
+      .getFilteredByGlob("src/links/*/*.md")
+      .sort((a, b) => b.date - a.date),
+  );
+
+  // The links by year, newest year first: a page each (see links/year.11ty.ts).
+  eleventyConfig.addCollection("linkYears", (collectionsApi) => {
+    const years = new Map();
+    for (const item of collectionsApi
+      .getFilteredByGlob("src/links/*/*.md")
+      .sort((a, b) => b.date - a.date)) {
+      const year = item.date.getUTCFullYear();
+      years.set(year, [...(years.get(year) ?? []), item]);
+    }
+    return [...years.entries()]
+      .sort(([a], [b]) => b - a)
+      .map(([year, links]) => ({ links, year }));
+  });
+
   // The scripts and styles aren't templates, so the dev server is told to
   // rebuild when they change.
   eleventyConfig.addWatchTarget("src/scripts/");
