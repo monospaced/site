@@ -24,8 +24,7 @@ const BANNER_BASE =
   "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan";
 
 /* The adaptive still of an export: one file that holds both themes. */
-const bannerStill = (name: string) =>
-  screenExport(BANNER_BASE, name).stillSrc;
+const bannerStill = (name: string) => screenExport(BANNER_BASE, name).stillSrc;
 
 // The breakpoints match the ratio changes in styles.css, with one extra
 // step inside 16:9 and one inside 4:1 where the export size changes.

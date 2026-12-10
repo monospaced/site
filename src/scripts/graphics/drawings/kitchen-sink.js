@@ -68,7 +68,7 @@ const SAMPLES = [
   // Code.
   [
     "```xx",
-    "xxxxx xxx = \"xxxxx\";",
+    'xxxxx xxx = "xxxxx";',
     "xxxxxx xxxxx Xxxx {",
     "  xxxxxx = x;",
     "}",
@@ -101,14 +101,7 @@ const SAMPLES = [
     "2. ## Xxxxxxx xxxxx",
   ],
   // An image and a rule.
-  [
-    "![Xxxxxxxxxx](x.xxx)",
-    "",
-    "---",
-    "",
-    "Xxxx xxxxxxx xxxx",
-    "xxx xxxxxx.",
-  ],
+  ["![Xxxxxxxxxx](x.xxx)", "", "---", "", "Xxxx xxxxxxx xxxx", "xxx xxxxxx."],
 ];
 
 // The sheet, in samples, and a sample, in character cells.

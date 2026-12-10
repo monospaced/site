@@ -109,11 +109,7 @@ html {
    here. */
 :where(.set) .home-hero-bleed {
   margin-block-start: calc(
-    -1 *
-      (
-        2 * var(--set-spacing-vertical-600) +
-          var(--set-spacing-vertical-800)
-      )
+    -1 * (2 * var(--set-spacing-vertical-600) + var(--set-spacing-vertical-800))
   );
 }
 
@@ -281,8 +277,7 @@ html {
   overflow: clip;
 
   /* Set by eye, so the line sits evenly between the sections around it. */
-  padding-block: var(--set-spacing-vertical-500)
-    var(--set-spacing-vertical-600);
+  padding-block: var(--set-spacing-vertical-500) var(--set-spacing-vertical-600);
 
   @media (width >= 64em) {
     padding-block-end: var(--set-spacing-vertical-775);

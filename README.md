@@ -52,13 +52,17 @@ pnpm install
 pnpm dev        # serve with live reload
 pnpm build      # build to dist/
 pnpm typecheck
-pnpm lint
-pnpm lint:css
+pnpm format     # Prettier; format:check to verify only
+pnpm lint       # ESLint; lint:fix to fix
+pnpm lint:css   # Stylelint; lint:css:fix to fix
 ```
 
 `pnpm install` also runs `scripts/sync-set.mjs`, which copies the Set token
 catalog (`.vscode/set.catalog.css`), the agent skills (`.claude/skills/`) and
 `DESIGN.md` into place. They are gitignored: upgrade Set to refresh them rather
 than editing them by hand.
+
+It also installs a pre-commit hook (Husky) that formats and fixes the staged
+files with lint-staged.
 
 Deployed on Netlify — see [netlify.toml](netlify.toml).

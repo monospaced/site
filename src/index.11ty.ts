@@ -80,12 +80,14 @@ const renderHero = (data: HomeData & { site: SiteData }): string =>
     }),
     children: renderSetContainer({
       maxInlineSize: "wide",
-      children: `<div class="home-hero"><div class="lead"></div><div class="logo">${renderSetLogo({
-        animated: true,
-        label: data.site.organization,
-        size: "fill",
-        tone: "neutral",
-      })}</div><h1 class="strapline">${data.strapline}</h1></div>`,
+      children: `<div class="home-hero"><div class="lead"></div><div class="logo">${renderSetLogo(
+        {
+          animated: true,
+          label: data.site.organization,
+          size: "fill",
+          tone: "neutral",
+        },
+      )}</div><h1 class="strapline">${data.strapline}</h1></div>`,
     }),
   })}</div>`;
 
