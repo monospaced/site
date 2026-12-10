@@ -1,4 +1,3 @@
-import { FEED_DESCRIPTION } from "./_lib/descriptions";
 import {
   type FeedNote,
   linkEntry,
@@ -38,7 +37,7 @@ export default class Feed {
       pagePath: "/",
       path: "/feed.xml",
       site,
-      subtitle: FEED_DESCRIPTION,
+      subtitle: site.feed.description,
       title: site.title,
     });
   }

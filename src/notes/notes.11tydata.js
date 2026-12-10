@@ -5,9 +5,8 @@
  */
 export default {
   eleventyComputed: {
-    // The one-sentence summary doubles as the meta/og description. The
-    // index and the feed have no summary and keep their own.
-    description: (data) => data.summary ?? data.description,
+    // The one-sentence summary doubles as the meta/og description.
+    description: (data) => data.summary,
   },
   layout: "note.11ty.ts",
   permalink: (data) => `/notes/${data.page.fileSlug}/`,

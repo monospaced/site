@@ -1,4 +1,3 @@
-import { LINKS_DESCRIPTION } from "../_lib/descriptions";
 import { linkEntry, renderFeed } from "../_lib/feed";
 import type { LinkItem } from "../_lib/links";
 import type { SiteData } from "../_lib/types";
@@ -29,7 +28,7 @@ export default class LinksFeed {
       pagePath: "/links/",
       path: "/links/feed.xml",
       site,
-      subtitle: LINKS_DESCRIPTION,
+      subtitle: site.links.description,
       title: `${site.title}: Links`,
     });
   }

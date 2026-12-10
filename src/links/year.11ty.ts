@@ -1,9 +1,10 @@
-import { linksYearDescription } from "../_lib/descriptions";
 import { type LinkYear, linkYearPath, renderLinksPage } from "../_lib/links";
+import type { SiteData } from "../_lib/types";
 
 export interface LinksYearData {
   collections: { linkYears: LinkYear[] };
   group: LinkYear;
+  site: SiteData;
 }
 
 /* A page for each year of links, the newest included, so a link's address
@@ -13,7 +14,10 @@ export default class LinksYear {
     return {
       eleventyComputed: {
         description: (data: LinksYearData) =>
-          linksYearDescription(data.group.year),
+          data.site.links.yearDescription.replace(
+            "{year}",
+            String(data.group.year),
+          ),
         title: (data: LinksYearData) => `Links ${data.group.year}`,
       },
       layout: "base.11ty.ts",

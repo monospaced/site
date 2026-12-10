@@ -13,6 +13,14 @@ export interface SiteData {
   /** Feed author name. */
   author: string;
   description: string;
+  /** The feed of everything. */
+  feed: { description: string };
+  links: {
+    description: string;
+    /** For a year page; "{year}" stands for the year. */
+    yearDescription: string;
+  };
+  notes: { description: string };
   organization: string;
   title: string;
   url: string;
