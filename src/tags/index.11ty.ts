@@ -34,8 +34,8 @@ const renderItem = ({ links, notes, tag }: TagPage): string => {
   })}</li>`;
 };
 
-/* Every tag, in alphabetical order: a list, set as a run of words. Each has a
-   page of its own (see tag.11ty.ts). */
+/* Every tag, in alphabetical order: a list, set as a run of words. Each
+   has a page of its own (see tag.11ty.ts). */
 export default class TagsIndex {
   data() {
     return {

@@ -1,4 +1,8 @@
-import { renderSetHeading, renderSetStack, renderSetText } from "@monospaced/set-core";
+import {
+  renderSetHeading,
+  renderSetStack,
+  renderSetText,
+} from "@monospaced/set-core";
 import { processMarkdownInline } from "@monospaced/set-markdown";
 
 import { isoDate } from "./dates";
@@ -14,8 +18,8 @@ export interface NoteItem {
   url: string;
 }
 
-/* A row matches a project on the homepage: the linked title, then the
-   summary, with the date and any tags last. */
+/* A row: the linked title, then the summary, with the date and any tags
+   last. */
 export const renderNoteRow = (
   item: NoteItem,
   { level = 2, tag }: { level?: 2 | 3; tag?: string } = {},
@@ -34,5 +38,13 @@ export const renderNoteRow = (
         children: item.data.summary,
         size: "md",
       }) +
-      renderMeta([isoDate(item.date)], item.data.tags, tag),
+      renderMeta(
+        renderSetText({
+          children: isoDate(item.date),
+          size: "sm",
+          tone: "muted",
+        }),
+        item.data.tags,
+        tag,
+      ),
   })}</li>`;

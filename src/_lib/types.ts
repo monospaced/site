@@ -21,12 +21,12 @@ export interface SiteData {
     yearDescription: string;
   };
   notes: { description: string };
+  organization: string;
   tags: {
     description: string;
     /** For a tag's page; "{tag}" stands for the tag. */
     tagDescription: string;
   };
-  organization: string;
   title: string;
   url: string;
 }

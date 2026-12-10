@@ -84,13 +84,11 @@ export default class Note {
                           children:
                             title +
                             renderMeta(
-                              [
-                                renderSetText({
-                                  monospaced: true,
-                                  size: "sm",
-                                  children: dates,
-                                }),
-                              ],
+                              renderSetText({
+                                monospaced: true,
+                                size: "sm",
+                                children: dates,
+                              }),
                               data.tags,
                             ),
                         })

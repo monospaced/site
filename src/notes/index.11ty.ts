@@ -75,7 +75,9 @@ export default class NotesIndex {
           body: `<div class="notes-list">${renderSetStack({
             as: "ul",
             gap: "lg",
-            children: data.collections.notes.map((item) => renderNoteRow(item)).join(""),
+            children: data.collections.notes
+              .map((item) => renderNoteRow(item))
+              .join(""),
           })}</div>`,
         }),
     });

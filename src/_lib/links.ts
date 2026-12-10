@@ -59,8 +59,8 @@ export const linkSite = (href: string): string =>
 export const renderLinkRow = (
   item: LinkItem,
   { level = 2, tag }: { level?: 2 | 3; tag?: string } = {},
-): string => {
-  return `<li id="${linkAnchor(item)}">${renderSetStack({
+): string =>
+  `<li id="${linkAnchor(item)}">${renderSetStack({
     gap: "xs",
     children:
       renderSetStack({
@@ -82,12 +82,15 @@ export const renderLinkRow = (
         children: item.content,
       }) +
       renderMeta(
-        [`<time>${isoDate(item.date)}</time>`],
+        renderSetText({
+          children: `<time>${isoDate(item.date)}</time>`,
+          size: "sm",
+          tone: "muted",
+        }),
         item.data.tags,
         tag,
       ),
   })}</li>`;
-};
 
 /* The pages of links: Latest, which is `/links/`, then the years, newest
    first. The page it is on is marked, and the rest are linked. */

@@ -209,7 +209,9 @@ html {
 }
 
 /* A tag's page opens its body with a smaller title than the section's own,
-   so side by side the two sit on one baseline, not at one top edge. */
+   so side by side the two sit on one baseline, not at one top edge. The
+   tags index has the class too, for its measure, and is unchanged by this:
+   its tags are the title's size. */
 :where(.set) .site-section:has(> .body > .tags-list) {
   align-items: first baseline;
 }
@@ -381,8 +383,8 @@ html {
   }
 }
 
-/* The notes and links indexes: the list keeps to the copy's measure, which
-   is in ems of the body font. */
+/* The notes, links and tags pages: the list keeps to the copy's measure,
+   which is in ems of the body font. */
 :where(.set) :is(.notes-list, .links-list, .tags-list) {
   font: var(--set-typography-text-body-md-font);
   font-variation-settings: var(
