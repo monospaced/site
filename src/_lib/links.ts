@@ -70,6 +70,7 @@ export const renderLinkRow = (
           renderSetHeading({
             children: `<a href="${escapeHtml(item.data.href)}">${escapeHtml(item.data.title)}</a>`,
             level,
+            linkVisited: false,
             size: "lg",
           }) +
           renderSetText({
