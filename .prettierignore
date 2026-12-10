@@ -1,3 +1,4 @@
 dist
 pnpm-lock.yaml
 src/v1
+src/links/**/*.md

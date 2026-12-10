@@ -2,8 +2,7 @@
 title: "No AI Slop: A Manifesto"
 href: https://www.slopmanifesto.com/
 date: 2026-11-13T21:33:58Z
-tags:
-  - ai
+tags: [ai]
 ---
 
 > **Outcomes** over output<br />

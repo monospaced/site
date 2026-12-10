@@ -13,6 +13,7 @@
   ],
   "scripts": {
     "dev": "NODE_OPTIONS=\"--import tsx\" eleventy --serve",
+    "bookmarklet": "node scripts/bookmarklet.mjs",
     "build": "NODE_OPTIONS=\"--import tsx\" eleventy",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -24,6 +24,8 @@ verbatim into the build.
   the build
 - `scripts/adaptive-svg.mjs` — builds an adaptive still from a light and a
   dark image
+- `scripts/link-bookmarklet.js` — the bookmarklet that starts a new link
+  (see below)
 - `src/v1/` — static v1 archive, passthrough-copied to `/v1/`
 
 ## Note graphics
@@ -44,6 +46,24 @@ The frame is 1200 by 630, a social card's ratio. For the note's card, save
 the image from the canvas, resize it to 1200 by 630, upload it and set
 `ogImage` to its URL. Without `ogImage` the note uses the site's own card.
 Drawings are stills: a note has no control to pause one that moves.
+
+## Adding a link
+
+A link is a Markdown file at `src/links/<year>/<date>-<slug>.md`: a `title`,
+an `href`, a `date` and `tags` in its front matter, and what there is to say
+about it as its body.
+
+The bookmarklet starts one from the page being linked to. `pnpm bookmarklet`
+prints it as a `javascript:` address: save that as a bookmark's URL. Clicking
+it opens GitHub's new-file editor in a new tab with the file filled in, and
+any text selected on the page as a quotation. Add the tags between the
+brackets, separated by commas, write the body, then commit to a new branch
+and open the pull request. The commit message is `link:` and the link's
+title, such as `link: Atkinson Hyperlegible Fonts`; it becomes the pull
+request's title and the commit on `master`.
+
+Link files are left out of the Prettier check, so one written in GitHub's
+editor doesn't fail on whitespace.
 
 ## Develop
 
