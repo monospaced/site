@@ -65,4 +65,8 @@ than editing them by hand.
 It also installs a pre-commit hook (Husky) that formats and fixes the staged
 files with lint-staged.
 
+GitHub Actions runs the format check, both linters, the type check and the
+build on every pull request and on `master` — see
+[ci.yml](.github/workflows/ci.yml).
+
 Deployed on Netlify — see [netlify.toml](netlify.toml).
