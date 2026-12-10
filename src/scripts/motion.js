@@ -56,9 +56,7 @@ const applyMotion = () => {
     source.dataset.media ??= source.media;
 
     const media = source.dataset.media;
-    const still = media
-      .replace(REDUCED_MOTION_QUERY, "")
-      .replace(/^ and /, "");
+    const still = media.replace(REDUCED_MOTION_QUERY, "").replace(/^ and /, "");
 
     source.media = off && still !== media ? still || "all" : media;
   }

@@ -1,8 +1,4 @@
-import {
-  escapeHtml,
-  renderSetLink,
-  renderSetText,
-} from "@monospaced/set-core";
+import { escapeHtml, renderSetLink, renderSetText } from "@monospaced/set-core";
 
 /** A tag's own page, which lists the notes and links that carry it. */
 export const tagPath = (tag: string): string => `/tags/${tag}/`;

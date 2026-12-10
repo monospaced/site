@@ -1,9 +1,4 @@
-import {
-  type FeedNote,
-  linkEntry,
-  noteEntry,
-  renderFeed,
-} from "./_lib/feed";
+import { type FeedNote, linkEntry, noteEntry, renderFeed } from "./_lib/feed";
 import type { LinkItem } from "./_lib/links";
 import type { SiteData } from "./_lib/types";
 

@@ -14,10 +14,25 @@
   "scripts": {
     "dev": "NODE_OPTIONS=\"--import tsx\" eleventy --serve",
     "build": "NODE_OPTIONS=\"--import tsx\" eleventy",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "lint:css": "stylelint \"src/**/*.css\" --allow-empty-input",
-    "prepare": "node scripts/sync-set.mjs",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --allow-empty-input --fix",
+    "prepare": "node scripts/sync-set.mjs && husky",
     "typecheck": "tsc --noEmit"
+  },
+  "lint-staged": {
+    "*.{js,mjs,ts,json}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.css": [
+      "prettier --write",
+      "stylelint --allow-empty-input --fix"
+    ],
+    "!(*.{js,mjs,ts,json,css})": "prettier --ignore-unknown --write"
   },
   "dependencies": {
     "@monospaced/set-assets": "^0.28.2",
@@ -34,6 +49,9 @@
     "browserslist-to-esbuild": "^2.1.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.8.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "stylelint": "^17.14.1",
     "tsx": "^4.23.11",
     "typescript": "^6.0.3"
