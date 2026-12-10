@@ -10,8 +10,6 @@ What we're working on now.
 
 What we could be working on next.
 
-- Add article hero image support
-
 ### Tags
 
 - Link to `/tags/` from somewhere other than the tag pages
