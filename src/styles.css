@@ -182,6 +182,38 @@ html {
   }
 }
 
+/* A meta line: a date, say, then tags. Set's Inline would do, but it puts
+   its gap between wrapped lines too, and these wrap as one line of text. */
+:where(.set) .site-meta {
+  align-items: baseline;
+  column-gap: var(--set-spacing-horizontal-400);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* The list of every tag, set as a run of words at a title's size: the
+   items sit in a line, and the spaces between them are the type's own. */
+:where(.set) .tags-index {
+  font: var(--set-typography-text-heading-lg-font);
+  font-stretch: var(--set-typography-text-heading-lg-font-stretch);
+  font-variation-settings: var(
+    --set-typography-font-variation-settings-default
+  );
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: inline-block;
+  }
+}
+
+/* A tag's page opens its body with a smaller title than the section's own,
+   so side by side the two sit on one baseline, not at one top edge. */
+:where(.set) .site-section:has(> .body > .tags-list) {
+  align-items: first baseline;
+}
+
 /* Stacked, a title over the portrait reads as further away than one over
    type, so About sits closer to its title than the other sections do. */
 :where(.set) .site-section:has(> .body > .home-about) {
@@ -351,7 +383,7 @@ html {
 
 /* The notes and links indexes: the list keeps to the copy's measure, which
    is in ems of the body font. */
-:where(.set) :is(.notes-list, .links-list) {
+:where(.set) :is(.notes-list, .links-list, .tags-list) {
   font: var(--set-typography-text-body-md-font);
   font-variation-settings: var(
     --set-typography-font-variation-settings-default

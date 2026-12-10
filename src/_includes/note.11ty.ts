@@ -12,6 +12,7 @@ import {
 
 import { isoDate } from "../_lib/dates";
 import { type NoteGraphic, renderGraphic } from "../_lib/graphic";
+import { renderMeta } from "../_lib/tags";
 
 export interface NoteData {
   /** Rendered Markdown body. */
@@ -28,6 +29,8 @@ export interface NoteData {
   page?: { inputPath?: string };
   /** One-sentence standfirst; rendered only when present. */
   summary?: string;
+  /** Content themes, each linked to its tag page. */
+  tags?: string[];
   title: string;
   /** Revised date; rendered only when present. */
   updated?: Date | string;
@@ -80,12 +83,16 @@ export default class Note {
                           gap: "xs",
                           children:
                             title +
-                            renderSetText({
-                              as: "p",
-                              monospaced: true,
-                              size: "sm",
-                              children: dates,
-                            }),
+                            renderMeta(
+                              [
+                                renderSetText({
+                                  monospaced: true,
+                                  size: "sm",
+                                  children: dates,
+                                }),
+                              ],
+                              data.tags,
+                            ),
                         })
                       : title) +
                     (data.summary

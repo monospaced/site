@@ -10,6 +10,7 @@ import {
 
 import { isoDate } from "./dates";
 import { renderSiteSection } from "./section";
+import { renderMeta } from "./tags";
 
 /** A link in the links collection: a Markdown file in `src/links/<year>/`. */
 export interface LinkItem {
@@ -18,6 +19,7 @@ export interface LinkItem {
   data: {
     /** The page the link is about. */
     href: string;
+    tags?: string[];
     title: string;
   };
   date: Date;
@@ -52,27 +54,40 @@ export const linkSite = (href: string): string =>
   new URL(href).hostname.replace(/^www\./, "");
 
 /* A row follows a note's on `/notes/`: the linked title, what is said
-   about it, then the date. The title goes off site, so the site it goes to
-   is named beside the date. */
-const renderRow = (item: LinkItem): string =>
-  `<li id="${linkAnchor(item)}">${renderSetStack({
+   about it, then the date and any tags. The title goes off site, so the
+   site it goes to is named under it. */
+export const renderLinkRow = (
+  item: LinkItem,
+  { level = 2, tag }: { level?: 2 | 3; tag?: string } = {},
+): string => {
+  return `<li id="${linkAnchor(item)}">${renderSetStack({
     gap: "xs",
     children:
-      renderSetHeading({
-        children: `<a href="${escapeHtml(item.data.href)}">${escapeHtml(item.data.title)}</a>`,
-        level: 2,
-        size: "lg",
+      renderSetStack({
+        gap: "none",
+        children:
+          renderSetHeading({
+            children: `<a href="${escapeHtml(item.data.href)}">${escapeHtml(item.data.title)}</a>`,
+            level,
+            size: "lg",
+          }) +
+          renderSetText({
+            as: "p",
+            children: escapeHtml(linkSite(item.data.href)),
+            size: "sm",
+            tone: "muted",
+          }),
       }) +
       renderSetProse({
         children: item.content,
       }) +
-      renderSetText({
-        as: "p",
-        children: `<time>${isoDate(item.date)}</time> | ${escapeHtml(linkSite(item.data.href))}`,
-        tone: "muted",
-        size: "sm",
-      }),
+      renderMeta(
+        [`<time>${isoDate(item.date)}</time>`],
+        item.data.tags,
+        tag,
+      ),
   })}</li>`;
+};
 
 /* The pages of links: Latest, which is `/links/`, then the years, newest
    first. The page it is on is marked, and the rest are linked. */
@@ -137,7 +152,8 @@ export const renderLinksPage = ({
       title: "Links",
       body: `<div class="links-list">${renderSetStack({
         as: "ul",
-        children: links.map(renderRow).join(""),
+        gap: "lg",
+        children: links.map((item) => renderLinkRow(item)).join(""),
       })}</div>`,
     }),
   });
