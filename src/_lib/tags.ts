@@ -1,7 +1,10 @@
 import { escapeHtml, renderSetLink, renderSetText } from "@monospaced/set-core";
 
+/** The index of every tag. */
+export const TAGS_PATH = "/tags/";
+
 /** A tag's own page, which lists the notes and links that carry it. */
-export const tagPath = (tag: string): string => `/tags/${tag}/`;
+export const tagPath = (tag: string): string => `${TAGS_PATH}${tag}/`;
 
 /** A tag as it is shown: with a hash, which marks it as a tag. */
 export const tagLabel = (tag: string): string => `#${tag}`;

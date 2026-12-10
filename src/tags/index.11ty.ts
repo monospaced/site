@@ -6,7 +6,7 @@ import {
 } from "@monospaced/set-core";
 
 import { renderSiteSection } from "../_lib/section";
-import { tagLabel, tagPath } from "../_lib/tags";
+import { tagLabel, tagPath, TAGS_PATH } from "../_lib/tags";
 import type { SiteData } from "../_lib/types";
 import type { TagPage } from "./tag.11ty";
 
@@ -44,7 +44,7 @@ export default class TagsIndex {
       },
       eleventyImport: { collections: ["tagPages"] },
       layout: "base.11ty.ts",
-      permalink: "/tags/",
+      permalink: TAGS_PATH,
       title: "Tags",
     };
   }

@@ -5,6 +5,7 @@ import {
 
 import { toDate } from "./dates";
 import { type LinkItem, linkPath } from "./links";
+import { TAGS_PATH } from "./tags";
 import type { SiteData } from "./types";
 
 /*
@@ -24,6 +25,8 @@ export interface FeedEntry {
   link: string;
   published: Date;
   summary?: string;
+  /** Each becomes a `<category>`. */
+  tags?: string[];
   title: string;
   updated: Date;
 }
@@ -35,7 +38,9 @@ export const escapeXml = (value: string): string =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-const renderEntry = (entry: FeedEntry): string =>
+/* A tag is a category whose term is the tag and whose scheme is the
+   address of the tags index, so the two together are the tag's page. */
+const renderEntry = (entry: FeedEntry, site: SiteData): string =>
   `  <entry>
     <title>${escapeXml(entry.title)}</title>
     <link href="${escapeXml(entry.link)}"/>
@@ -46,7 +51,12 @@ const renderEntry = (entry: FeedEntry): string =>
         ? `
     <summary>${escapeXml(entry.summary)}</summary>`
         : ""
-    }
+    }${(entry.tags ?? [])
+      .map(
+        (tag) => `
+    <category term="${escapeXml(tag)}" scheme="${site.url}${TAGS_PATH}"/>`,
+      )
+      .join("")}
     <content type="html">${escapeXml(entry.content)}</content>
   </entry>`;
 
@@ -92,7 +102,7 @@ export const renderFeed = ({
   <author>
     <name>${escapeXml(site.author)}</name>
   </author>
-${entries.map(renderEntry).join("\n")}
+${entries.map((entry) => renderEntry(entry, site)).join("\n")}
 </feed>
 `;
 };
@@ -103,6 +113,7 @@ export interface FeedNote {
   content: string;
   data: {
     summary: string;
+    tags?: string[];
     title: string;
     updated?: Date | string;
   };
@@ -125,6 +136,7 @@ export const noteEntry = async (
     link: url,
     published: item.date,
     summary: item.data.summary,
+    tags: item.data.tags,
     title: item.data.title,
     updated: item.data.updated ? toDate(item.data.updated) : item.date,
   };
@@ -145,6 +157,7 @@ export const linkEntry = async (
     id: url,
     link: item.data.href,
     published: item.date,
+    tags: item.data.tags,
     title: item.data.title,
     updated: item.date,
   };
