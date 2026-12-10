@@ -395,13 +395,13 @@ html {
   }
 }
 
-/* The notes banner sits right under the header and bleeds to the
+/* A section's banner sits right under the header and bleeds to the
    page's edges, through the container's gutter. Its ratio widens as the
    viewport does, so it never grows too deep: 16:9 on phones, 21:9 from
    tablet, 3:1 from laptop, 4:1 from widescreen. The wide container stops
    growing at the desktop breakpoint, so from there the banner is as wide as
    the viewport instead. */
-:where(.set) .notes-banner {
+:where(.set) .site-banner {
   aspect-ratio: 16 / 9;
   margin-inline: calc(-1 * var(--set-layout-container-gutter-default));
 

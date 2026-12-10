@@ -1,11 +1,7 @@
-import {
-  renderSetContainer,
-  renderSetImage,
-  renderSetStack,
-} from "@monospaced/set-core";
+import { renderSetContainer, renderSetStack } from "@monospaced/set-core";
 
+import { renderBanner } from "../_lib/banner";
 import { type NoteItem, renderNoteRow } from "../_lib/notes";
-import { screenExport } from "../_lib/screen";
 import { renderSiteSection } from "../_lib/section";
 import type { FooterData, SiteData } from "../_lib/types";
 
@@ -15,36 +11,6 @@ export interface NotesIndexData {
   site: SiteData;
   title: string;
 }
-
-/* The banner: a Screen-treated photograph, full bleed, and still, so the
-   list under it is quiet to read. Its ratio changes with the viewport (see
-   `.notes-banner` in styles.css), and each ratio has its own export, sized
-   to keep the dot between about 1 and 2 CSS px. */
-const BANNER_BASE =
-  "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan";
-
-/* The adaptive still of an export: one file that holds both themes. */
-const bannerStill = (name: string) => screenExport(BANNER_BASE, name).stillSrc;
-
-// The breakpoints match the ratio changes in styles.css, with one extra
-// step inside 16:9 and one inside 4:1 where the export size changes.
-const BANNER_SOURCES = [
-  { media: "(width < 480px)", srcSet: bannerStill("16x9--640") },
-  { media: "(width < 768px)", srcSet: bannerStill("16x9--960") },
-  { media: "(width < 1280px)", srcSet: bannerStill("21x9") },
-  { media: "(width < 1536px)", srcSet: bannerStill("3x1--1920") },
-  { media: "(width < 1920px)", srcSet: bannerStill("4x1--1920") },
-];
-
-const renderBanner = (): string =>
-  renderSetImage({
-    adaptive: true,
-    alt: "",
-    fit: "cover",
-    priority: true,
-    sources: BANNER_SOURCES,
-    src: bannerStill("4x1--2560"),
-  });
 
 export default class NotesIndex {
   data() {
@@ -66,7 +32,7 @@ export default class NotesIndex {
     return renderSetContainer({
       maxInlineSize: "wide",
       children:
-        `<div class="notes-banner">${renderBanner()}</div>` +
+        renderBanner("2025-10-23_12.15.15--cyan") +
         renderSiteSection({
           id: "notes",
           level: 1,

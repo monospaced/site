@@ -1,5 +1,8 @@
 import { escapeHtml, renderSetLink, renderSetText } from "@monospaced/set-core";
 
+/** The photograph in the banner of the tags index and every tag's page. */
+export const TAGS_BANNER = "2019-10-29_12.41.22--cyan";
+
 /** The index of every tag. */
 export const TAGS_PATH = "/tags/";
 

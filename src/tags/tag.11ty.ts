@@ -6,10 +6,11 @@ import {
   renderSetText,
 } from "@monospaced/set-core";
 
+import { renderBanner } from "../_lib/banner";
 import { type LinkItem, renderLinkRow } from "../_lib/links";
 import { type NoteItem, renderNoteRow } from "../_lib/notes";
 import { renderSiteSection } from "../_lib/section";
-import { tagLabel, tagPath, TAGS_PATH } from "../_lib/tags";
+import { tagLabel, tagPath, TAGS_BANNER, TAGS_PATH } from "../_lib/tags";
 import type { SiteData } from "../_lib/types";
 
 /** A tag and what carries it, newest first: an item of the `tagPages`
@@ -62,29 +63,31 @@ export default class Tag {
 
     return renderSetContainer({
       maxInlineSize: "wide",
-      children: renderSiteSection({
-        aside: renderSetText({
-          as: "p",
-          children: `<a href="${TAGS_PATH}">Tags</a>`,
-          linkVisited: false,
-          size: "sm",
+      children:
+        renderBanner(TAGS_BANNER) +
+        renderSiteSection({
+          aside: renderSetText({
+            as: "p",
+            children: `<a href="${TAGS_PATH}">Tags</a>`,
+            linkVisited: false,
+            size: "sm",
+          }),
+          id: "tag",
+          level: 1,
+          title: escapeHtml(tagLabel(tag)),
+          body: `<div class="tags-list">${renderSetStack({
+            gap: "lg",
+            children:
+              renderGroup(
+                "Notes",
+                notes.map((item) => renderNoteRow(item, { level: 3, tag })),
+              ) +
+              renderGroup(
+                "Links",
+                links.map((item) => renderLinkRow(item, { level: 3, tag })),
+              ),
+          })}</div>`,
         }),
-        id: "tag",
-        level: 1,
-        title: escapeHtml(tagLabel(tag)),
-        body: `<div class="tags-list">${renderSetStack({
-          gap: "lg",
-          children:
-            renderGroup(
-              "Notes",
-              notes.map((item) => renderNoteRow(item, { level: 3, tag })),
-            ) +
-            renderGroup(
-              "Links",
-              links.map((item) => renderLinkRow(item, { level: 3, tag })),
-            ),
-        })}</div>`,
-      }),
     });
   }
 }
