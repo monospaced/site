@@ -7,10 +7,12 @@ import {
 
 import { renderSiteSection } from "../_lib/section";
 import { tagLabel, tagPath } from "../_lib/tags";
+import type { SiteData } from "../_lib/types";
 import type { TagPage } from "./tag.11ty";
 
 export interface TagsIndexData {
   collections: { tagPages: TagPage[] };
+  site: SiteData;
 }
 
 /* An item is a tag at a title's size, with how many notes and links
@@ -37,7 +39,9 @@ const renderItem = ({ links, notes, tag }: TagPage): string => {
 export default class TagsIndex {
   data() {
     return {
-      description: "The tags on the notes and links, by Scott Boyle.",
+      eleventyComputed: {
+        description: (data: TagsIndexData) => data.site.tags.description,
+      },
       eleventyImport: { collections: ["tagPages"] },
       layout: "base.11ty.ts",
       permalink: "/tags/",

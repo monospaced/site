@@ -10,6 +10,7 @@ import { type LinkItem, renderLinkRow } from "../_lib/links";
 import { type NoteItem, renderNoteRow } from "../_lib/notes";
 import { renderSiteSection } from "../_lib/section";
 import { tagLabel, tagPath } from "../_lib/tags";
+import type { SiteData } from "../_lib/types";
 
 /** A tag and what carries it, newest first: an item of the `tagPages`
     collection (see eleventy.config.mjs). */
@@ -21,6 +22,7 @@ export interface TagPage {
 
 export interface TagData {
   group: TagPage;
+  site: SiteData;
 }
 
 /* A kind of item under the tag: its name, then its rows. */
@@ -40,8 +42,15 @@ export default class Tag {
   data() {
     return {
       eleventyComputed: {
-        description: (data: TagData) =>
-          `Notes and links tagged ${data.group.tag}, by Scott Boyle.`,
+        description: ({ group: { tag }, site }: TagData) => {
+          const words = tag.replaceAll("-", " ");
+
+          return site.tags.tagDescription.replace(
+            "{name}",
+            site.tags.names[tag] ??
+              words.charAt(0).toUpperCase() + words.slice(1),
+          );
+        },
         title: (data: TagData) => tagLabel(data.group.tag),
       },
       layout: "base.11ty.ts",
