@@ -8,6 +8,7 @@ import {
   renderSetText,
 } from "@monospaced/set-core";
 
+import { renderBanner } from "./banner";
 import { isoDate } from "./dates";
 import { renderSiteSection } from "./section";
 import { renderMeta } from "./tags";
@@ -145,19 +146,21 @@ export const renderLinksPage = ({
 
   return renderSetContainer({
     maxInlineSize: "wide",
-    children: renderSiteSection({
-      aside:
-        years.length > 1 || all.length > LATEST_LIMIT
-          ? renderYears(years, year?.year)
-          : undefined,
-      id: "links",
-      level: 1,
-      title: "Links",
-      body: `<div class="links-list">${renderSetStack({
-        as: "ul",
-        gap: "lg",
-        children: links.map((item) => renderLinkRow(item)).join(""),
-      })}</div>`,
-    }),
+    children:
+      renderBanner("2018-10-29_15.35.16--cyan") +
+      renderSiteSection({
+        aside:
+          years.length > 1 || all.length > LATEST_LIMIT
+            ? renderYears(years, year?.year)
+            : undefined,
+        id: "links",
+        level: 1,
+        title: "Links",
+        body: `<div class="links-list">${renderSetStack({
+          as: "ul",
+          gap: "lg",
+          children: links.map((item) => renderLinkRow(item)).join(""),
+        })}</div>`,
+      }),
   });
 };
