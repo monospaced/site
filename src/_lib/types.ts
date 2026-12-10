@@ -23,11 +23,7 @@ export interface SiteData {
   notes: { description: string };
   tags: {
     description: string;
-    /** How a tag is written in a sentence, where that isn't its words
-        with a capital: "AI" for `ai`. */
-    names: Record<string, string>;
-    /** For a tag's page; "{name}" stands for the tag, as it starts a
-        sentence. */
+    /** For a tag's page; "{tag}" stands for the tag. */
     tagDescription: string;
   };
   organization: string;

@@ -14,10 +14,7 @@
   "organization": "Monospaced",
   "tags": {
     "description": "Notes and links from Monospaced, by tag.",
-    "names": {
-      "ai": "AI"
-    },
-    "tagDescription": "{name} notes and links from Monospaced."
+    "tagDescription": "Notes and links from Monospaced tagged {tag}."
   },
   "title": "Monospaced",
   "url": "https://monospaced.com"

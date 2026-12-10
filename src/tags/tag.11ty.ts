@@ -42,15 +42,8 @@ export default class Tag {
   data() {
     return {
       eleventyComputed: {
-        description: ({ group: { tag }, site }: TagData) => {
-          const words = tag.replaceAll("-", " ");
-
-          return site.tags.tagDescription.replace(
-            "{name}",
-            site.tags.names[tag] ??
-              words.charAt(0).toUpperCase() + words.slice(1),
-          );
-        },
+        description: ({ group: { tag }, site }: TagData) =>
+          site.tags.tagDescription.replace("{tag}", tag),
         title: (data: TagData) => tagLabel(data.group.tag),
       },
       layout: "base.11ty.ts",
