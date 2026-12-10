@@ -2,7 +2,7 @@
 title: Kitchen sink
 summary: This is the first article, and it is about itself.
 date: 2026-09-17
-updated: 2026-12-08
+updated: 2026-12-10
 tags:
   - meta
 graphic:
@@ -21,7 +21,7 @@ Links are coloured rather than underlined, until you hover. Visited links change
 
 _Emphasis_ is for stressed words (or when you just want _italics_), `code` is for anything a machine might read, ~~deleted~~ is for showing your working, and **bold** is used sparingly.
 
-Hex and named colours in `code` are displayed as colour chips: `hotpink` `#ff69b4`.
+Hex and named colours in `code` are displayed as colour chips: `#ff69b4` `hotpink`.
 
 [^1]: This is a footnote. It lives at the bottom of the article and links back to where it came from.
 
