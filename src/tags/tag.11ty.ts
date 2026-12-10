@@ -9,7 +9,7 @@ import {
 import { type LinkItem, renderLinkRow } from "../_lib/links";
 import { type NoteItem, renderNoteRow } from "../_lib/notes";
 import { renderSiteSection } from "../_lib/section";
-import { tagLabel, tagPath } from "../_lib/tags";
+import { tagLabel, tagPath, TAGS_PATH } from "../_lib/tags";
 import type { SiteData } from "../_lib/types";
 
 /** A tag and what carries it, newest first: an item of the `tagPages`
@@ -65,7 +65,7 @@ export default class Tag {
       children: renderSiteSection({
         aside: renderSetText({
           as: "p",
-          children: '<a href="/tags/">Tags</a>',
+          children: `<a href="${TAGS_PATH}">Tags</a>`,
           linkVisited: false,
           size: "sm",
         }),

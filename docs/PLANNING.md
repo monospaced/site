@@ -13,7 +13,6 @@ What we could be working on next.
 ### Tags
 
 - Link to `/tags/` from somewhere other than the tag pages
-- Map tags to Atom `<category>` in the feed entries
 
 ## Later
 
