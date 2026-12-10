@@ -10,7 +10,7 @@ import { processMarkdownInline } from "@monospaced/set-markdown";
 import { isoDate } from "../_lib/dates";
 import { screenExport } from "../_lib/screen";
 import { renderSiteSection } from "../_lib/section";
-import type { FooterData } from "../_lib/types";
+import type { FooterData, SiteData } from "../_lib/types";
 
 export interface NoteItem {
   data: {
@@ -24,6 +24,7 @@ export interface NoteItem {
 export interface NotesIndexData {
   collections: { notes: NoteItem[] };
   footer: FooterData;
+  site: SiteData;
   title: string;
 }
 
@@ -62,7 +63,7 @@ const renderBanner = (): string =>
    summary, with the date last. */
 const renderRow = (item: NoteItem): string =>
   `<li>${renderSetStack({
-    gap: "none",
+    gap: "xs",
     children:
       renderSetHeading({
         children: processMarkdownInline(`[${item.data.title}](${item.url})`),
@@ -88,6 +89,9 @@ export default class NotesIndex {
     // The directory data file points Markdown items at the note layout;
     // the index overrides it, along with its filename-derived permalink.
     return {
+      eleventyComputed: {
+        description: (data: NotesIndexData) => data.site.notes.description,
+      },
       layout: "base.11ty.ts",
       permalink: "/notes/",
       title: "Notes",

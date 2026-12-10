@@ -16,15 +16,33 @@ html {
   scroll-padding-block-start: 6rem;
 }
 
-/* The header logo fills this link, which gives it the Logo's own sizes:
-   medium below the mobile breakpoint and large from there up. On the
-   narrowest screens it scales down with the viewport, so the logo, the nav
-   and the switches still share one row at 320px. */
+/* The header logo fills this link, at the Logo's large size. On the
+   narrowest screens it scales down with the viewport, so it still shares a
+   row with both switches and the nav's expander on the homepage: 10rem is
+   their width with the gap and the gutters, and 5.6 the logo's ratio. It
+   is full size from about 362px. */
 :where(.set) .site-header-logo {
-  block-size: min(var(--set-spacing-vertical-775), 8.25vi);
+  block-size: min(var(--set-spacing-vertical-800), (100vi - 10rem) / 5.6);
+}
 
-  @media (width >= 24em) {
-    block-size: var(--set-spacing-vertical-800);
+/* The nav and the switches. The nav is first in the DOM, then the theme
+   switch, then the motion switch. Below tablet, where the nav collapses,
+   the whole row is reversed, so the nav's expander is last; from tablet up
+   (48em) the row follows the DOM. */
+:where(.set) :is(.site-header-utilities, .site-header-switches) {
+  align-items: center;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: var(--set-spacing-horizontal-300);
+
+  @media (width >= 48em) {
+    flex-direction: row;
+  }
+}
+
+:where(.set) .site-header-utilities {
+  @media (width >= 48em) {
+    gap: var(--set-spacing-horizontal-600);
   }
 }
 
@@ -331,9 +349,9 @@ html {
   }
 }
 
-/* The notes index: the list keeps to the copy's measure, which is in ems
-   of the body font. */
-:where(.set) .notes-list {
+/* The notes and links indexes: the list keeps to the copy's measure, which
+   is in ems of the body font. */
+:where(.set) :is(.notes-list, .links-list) {
   font: var(--set-typography-text-body-md-font);
   font-variation-settings: var(
     --set-typography-font-variation-settings-default
