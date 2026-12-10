@@ -1,3 +1,4 @@
+import { LINKS_DESCRIPTION } from "../_lib/descriptions";
 import { type LinkYear, renderLinksPage } from "../_lib/links";
 
 export interface LinksIndexData {
@@ -10,8 +11,7 @@ export default class LinksIndex {
   data() {
     // The directory data file gives links no page; the index has one.
     return {
-      description:
-        "Links on design systems, typography, accessibility and the web, collected by Scott Boyle.",
+      description: LINKS_DESCRIPTION,
       eleventyImport: { collections: ["linkYears"] },
       layout: "base.11ty.ts",
       permalink: "/links/",

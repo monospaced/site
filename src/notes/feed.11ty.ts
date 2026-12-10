@@ -1,3 +1,4 @@
+import { NOTES_DESCRIPTION } from "../_lib/descriptions";
 import { type FeedNote, noteEntry, renderFeed } from "../_lib/feed";
 import type { SiteData } from "../_lib/types";
 
@@ -30,6 +31,7 @@ export default class NotesFeed {
       pagePath: "/notes/",
       path: "/notes/feed.xml",
       site,
+      subtitle: NOTES_DESCRIPTION,
       title: `${site.title}: Notes`,
     });
   }

@@ -1,3 +1,4 @@
+import { linksYearDescription } from "../_lib/descriptions";
 import { type LinkYear, linkYearPath, renderLinksPage } from "../_lib/links";
 
 export interface LinksYearData {
@@ -12,7 +13,7 @@ export default class LinksYear {
     return {
       eleventyComputed: {
         description: (data: LinksYearData) =>
-          `Links from ${data.group.year} on design systems, typography, accessibility and the web, collected by Scott Boyle.`,
+          linksYearDescription(data.group.year),
         title: (data: LinksYearData) => `Links ${data.group.year}`,
       },
       layout: "base.11ty.ts",

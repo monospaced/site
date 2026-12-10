@@ -8,6 +8,7 @@ import {
 import { processMarkdownInline } from "@monospaced/set-markdown";
 
 import { isoDate } from "../_lib/dates";
+import { NOTES_DESCRIPTION } from "../_lib/descriptions";
 import { screenExport } from "../_lib/screen";
 import { renderSiteSection } from "../_lib/section";
 import type { FooterData } from "../_lib/types";
@@ -88,6 +89,7 @@ export default class NotesIndex {
     // The directory data file points Markdown items at the note layout;
     // the index overrides it, along with its filename-derived permalink.
     return {
+      description: NOTES_DESCRIPTION,
       layout: "base.11ty.ts",
       permalink: "/notes/",
       title: "Notes",
