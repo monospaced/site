@@ -3,8 +3,7 @@ title: Kitchen sink
 summary: This is the first article, and it is about itself.
 date: 2026-09-17
 updated: 2026-12-10
-tags:
-  - meta
+tags: [meta]
 graphic:
   name: kitchen-sink
   alt: A specimen sheet of twelve Markdown samples, from headings and lists to a table and code, the words drawn as blocks and the marks around them set as type in cyan.
