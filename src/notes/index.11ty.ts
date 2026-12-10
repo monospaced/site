@@ -1,25 +1,13 @@
 import {
   renderSetContainer,
-  renderSetHeading,
   renderSetImage,
   renderSetStack,
-  renderSetText,
 } from "@monospaced/set-core";
-import { processMarkdownInline } from "@monospaced/set-markdown";
 
-import { isoDate } from "../_lib/dates";
+import { type NoteItem, renderNoteRow } from "../_lib/notes";
 import { screenExport } from "../_lib/screen";
 import { renderSiteSection } from "../_lib/section";
 import type { FooterData, SiteData } from "../_lib/types";
-
-export interface NoteItem {
-  data: {
-    summary: string;
-    title: string;
-  };
-  date: Date;
-  url: string;
-}
 
 export interface NotesIndexData {
   collections: { notes: NoteItem[] };
@@ -59,31 +47,6 @@ const renderBanner = (): string =>
     src: bannerStill("4x1--2560"),
   });
 
-/* A row matches a project on the homepage: the linked title, then the
-   summary, with the date last. */
-const renderRow = (item: NoteItem): string =>
-  `<li>${renderSetStack({
-    gap: "xs",
-    children:
-      renderSetHeading({
-        children: processMarkdownInline(`[${item.data.title}](${item.url})`),
-        level: 2,
-        linkVisited: false,
-        size: "lg",
-      }) +
-      renderSetText({
-        as: "p",
-        children: item.data.summary,
-        size: "md",
-      }) +
-      renderSetText({
-        as: "p",
-        children: isoDate(item.date),
-        tone: "muted",
-        size: "sm",
-      }),
-  })}</li>`;
-
 export default class NotesIndex {
   data() {
     // The directory data file points Markdown items at the note layout;
@@ -111,7 +74,10 @@ export default class NotesIndex {
           title: data.title,
           body: `<div class="notes-list">${renderSetStack({
             as: "ul",
-            children: data.collections.notes.map(renderRow).join(""),
+            gap: "lg",
+            children: data.collections.notes
+              .map((item) => renderNoteRow(item))
+              .join(""),
           })}</div>`,
         }),
     });

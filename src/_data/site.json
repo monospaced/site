@@ -12,6 +12,10 @@
     "description": "Notes on design systems and the work around them, by Scott Boyle."
   },
   "organization": "Monospaced",
+  "tags": {
+    "description": "Notes and links from Monospaced, by tag.",
+    "tagDescription": "Notes and links from Monospaced tagged {tag}."
+  },
   "title": "Monospaced",
   "url": "https://monospaced.com"
 }

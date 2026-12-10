@@ -72,6 +72,27 @@ export default function (eleventyConfig) {
       .map(([year, links]) => ({ links, year }));
   });
 
+  // The tags the notes and links carry, in alphabetical order, each with
+  // what carries it: a page each (see tags/tag.11ty.ts).
+  eleventyConfig.addCollection("tagPages", (collectionsApi) => {
+    const pages = new Map();
+    for (const [kind, glob] of [
+      ["notes", "src/notes/*.md"],
+      ["links", "src/links/*/*.md"],
+    ]) {
+      for (const item of collectionsApi
+        .getFilteredByGlob(glob)
+        .sort((a, b) => b.date - a.date)) {
+        for (const tag of [item.data.tags ?? []].flat()) {
+          const page = pages.get(tag) ?? { links: [], notes: [], tag };
+          page[kind].push(item);
+          pages.set(tag, page);
+        }
+      }
+    }
+    return [...pages.values()].sort((a, b) => a.tag.localeCompare(b.tag));
+  });
+
   // The scripts and styles aren't templates, so the dev server is told to
   // rebuild when they change.
   eleventyConfig.addWatchTarget("src/scripts/");

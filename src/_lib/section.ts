@@ -35,7 +35,7 @@ export const renderSiteSection = ({
     responsive: true,
     children: `<section class="site-section" aria-labelledby="${id}"><div class="label">${
       aside
-        ? renderSetStack({ gap: "xs", children: heading + aside })
+        ? renderSetStack({ gap: "none", children: heading + aside })
         : heading
     }</div><div class="body">${body}</div></section>`,
   });

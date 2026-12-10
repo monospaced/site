@@ -22,6 +22,11 @@ export interface SiteData {
   };
   notes: { description: string };
   organization: string;
+  tags: {
+    description: string;
+    /** For a tag's page; "{tag}" stands for the tag. */
+    tagDescription: string;
+  };
   title: string;
   url: string;
 }
