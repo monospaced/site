@@ -10,7 +10,7 @@
 
 (() => {
   const REPO = "https://github.com/monospaced/site";
-  const BRANCH = "master";
+  const BRANCH = "main";
 
   const title = document.title.trim().replace(/\s+/g, " ");
   // Seconds are enough: the date orders the links and names the file.

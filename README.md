@@ -60,7 +60,7 @@ any text selected on the page as a quotation. Add the tags between the
 brackets, separated by commas, write the body, then commit to a new branch
 and open the pull request. The commit message is `link:` and the link's
 title, such as `link: Atkinson Hyperlegible Fonts`; it becomes the pull
-request's title and the commit on `master`.
+request's title and the commit on `main`.
 
 Link files are left out of the Prettier check, so one written in GitHub's
 editor doesn't fail on whitespace.
@@ -86,7 +86,7 @@ It also installs a pre-commit hook (Husky) that formats and fixes the staged
 files with lint-staged.
 
 GitHub Actions runs the format check, both linters, the type check and the
-build on every pull request and on `master` — see
+build on every pull request and on `main` — see
 [ci.yml](.github/workflows/ci.yml).
 
 Deployed on Netlify — see [netlify.toml](netlify.toml).
