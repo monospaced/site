@@ -378,9 +378,9 @@ html {
   }
 }
 
-/* The notes, links and tags pages: the list keeps to the copy's measure,
-   which is in ems of the body font. */
-:where(.set) :is(.notes-list, .links-list, .tags-list) {
+/* The notes, links, tags and archive pages: the list keeps to the copy's
+   measure, which is in ems of the body font. */
+:where(.set) :is(.notes-list, .links-list, .tags-list, .archive-list) {
   font: var(--set-typography-text-body-md-font);
   font-variation-settings: var(
     --set-typography-font-variation-settings-default
