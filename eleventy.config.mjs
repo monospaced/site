@@ -58,8 +58,7 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date),
   );
 
-  // The archived projects, in the order scottboyle.uk listed them: newest
-  // first, as set by each one's `order`.
+  // The archived projects, newest first, as set by each one's `order`.
   eleventyConfig.addCollection("archive", (collectionsApi) =>
     collectionsApi
       .getFilteredByGlob("src/archive/*.md")

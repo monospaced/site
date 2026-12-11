@@ -36,7 +36,6 @@ const renderDetails = ({
     ? `<span translate="no">${escapeHtml(partner.title)}</span>`
     : "";
 
-  // One paragraph, a line each.
   const lines = [
     partner
       ? `<strong>With:</strong> ${
@@ -68,8 +67,8 @@ const renderMedia = ({ image, title }: ArchiveProject, slug: string): string =>
 const SMALL_IMAGE_WIDTH = 199;
 
 /* An archived project, in the article layout's column: the title and when
-   the work was done, the screenshot where an article has its divider, then
-   the copy. A small screenshot sits beside the copy instead. */
+   the work was done, the screenshot, then the copy. A small screenshot sits
+   beside the copy. */
 export default class Archive {
   data() {
     return {
@@ -83,7 +82,6 @@ export default class Archive {
       hangingPunctuation: "notebook",
       children: data.content + renderDetails(data),
     });
-    // A small screenshot has the copy beside it, not under it.
     const beside = (data.image?.width ?? 0) <= SMALL_IMAGE_WIDTH;
 
     return renderSetContainer({
@@ -108,9 +106,6 @@ export default class Archive {
                       size: "2xl",
                       children: `<span translate="no">${escapeHtml(data.title)}</span>`,
                     }) +
-                    // The bar parts the date from the link, as it parts a
-                    // note's dates. The link is in the text, as the Tags
-                    // link on a tag's page is, so it underlines on hover.
                     renderSetText({
                       monospaced: true,
                       linkVisited: false,
