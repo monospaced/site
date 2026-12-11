@@ -6,6 +6,7 @@ import {
 } from "@monospaced/set-core";
 
 import type { ArchiveItem } from "../_lib/archive";
+import { renderBanner } from "../_lib/banner";
 import { renderSiteSection } from "../_lib/section";
 import type { SiteData } from "../_lib/types";
 
@@ -53,16 +54,18 @@ export default class ArchiveIndex {
   render(data: ArchiveIndexData): string {
     return renderSetContainer({
       maxInlineSize: "wide",
-      children: renderSiteSection({
-        id: "archive",
-        level: 1,
-        title: data.title,
-        body: `<div class="archive-list">${renderSetStack({
-          as: "ul",
-          gap: "xs",
-          children: data.collections.archive.map(renderRow).join(""),
-        })}</div>`,
-      }),
+      children:
+        renderBanner("2018-11-11_10.29.59--cyan") +
+        renderSiteSection({
+          id: "archive",
+          level: 1,
+          title: data.title,
+          body: `<div class="archive-list">${renderSetStack({
+            as: "ul",
+            gap: "xs",
+            children: data.collections.archive.map(renderRow).join(""),
+          })}</div>`,
+        }),
     });
   }
 }
