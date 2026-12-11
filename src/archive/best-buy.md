@@ -2,7 +2,7 @@
 title: Best Buy
 period: 2009
 order: 31
-client:
+with:
   title: Grand Union
 image:
   width: 199

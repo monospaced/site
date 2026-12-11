@@ -1,8 +1,6 @@
 /** A project in the archive: a Markdown file in `src/archive/`, moved over
     from scottboyle.uk with its slug unchanged. */
 export interface ArchiveProject {
-  /** Who the work was done with or through, linked where they have a site. */
-  client?: { link?: string; title: string };
   /** The screenshot, in `src/archive/media/` under the project's slug: the
       size it is shown at, which is half the file's or less. */
   image?: ArchiveMedia;
@@ -14,6 +12,8 @@ export interface ArchiveProject {
       a lone year as a number. */
   period: number | string;
   title: string;
+  /** Who the work was done with or through, linked where they have a site. */
+  with?: { link?: string; title: string };
 }
 
 export interface ArchiveMedia {

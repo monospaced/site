@@ -2,7 +2,7 @@
 title: Omron
 period: 2017
 order: 10
-client:
+with:
   title: Hanno
   link: https://hanno.co/work/omron/
 image:

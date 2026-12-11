@@ -2,7 +2,7 @@
 title: Traq
 period: 2015–2017
 order: 13
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

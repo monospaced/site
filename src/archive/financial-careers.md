@@ -2,7 +2,7 @@
 title: Financial Careers
 period: 2007–2008
 order: 34
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

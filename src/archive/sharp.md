@@ -2,7 +2,7 @@
 title: Sharp
 period: 2010
 order: 28
-client:
+with:
   title: Pirata
 image:
   width: 199

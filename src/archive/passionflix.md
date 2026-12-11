@@ -2,7 +2,7 @@
 title: Passionflix
 period: 2017
 order: 12
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

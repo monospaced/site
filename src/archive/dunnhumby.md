@@ -2,7 +2,7 @@
 title: dunnhumby
 period: 2024–2026
 order: 2
-client:
+with:
   title: Measured
   link: https://measured.co
 image:

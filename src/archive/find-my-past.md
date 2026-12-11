@@ -3,7 +3,7 @@ title: Find My Past
 period: 2013–2014
 order: 17
 link: https://www.findmypast.co.uk
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

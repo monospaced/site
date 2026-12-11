@@ -2,7 +2,7 @@
 title: Bilbary
 period: 2012
 order: 19
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

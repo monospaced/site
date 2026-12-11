@@ -2,7 +2,7 @@
 title: Freeform
 period: 2015–2016
 order: 14
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

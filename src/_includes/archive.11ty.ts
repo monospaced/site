@@ -26,19 +26,23 @@ export interface ArchiveData extends ArchiveProject {
 
 /* Who the work was with and where it lives now, as the last lines of the
    copy. */
-const renderDetails = ({ client, link, title }: ArchiveProject): string => {
+const renderDetails = ({
+  link,
+  title,
+  with: partner,
+}: ArchiveProject): string => {
   const name = `<span translate="no">${escapeHtml(title)}</span>`;
-  const clientName = client
-    ? `<span translate="no">${escapeHtml(client.title)}</span>`
+  const partnerName = partner
+    ? `<span translate="no">${escapeHtml(partner.title)}</span>`
     : "";
 
   // One paragraph, a line each.
   const lines = [
-    client
+    partner
       ? `<strong>With:</strong> ${
-          client.link
-            ? `<a href="${escapeHtml(client.link)}">${clientName}</a>`
-            : clientName
+          partner.link
+            ? `<a href="${escapeHtml(partner.link)}">${partnerName}</a>`
+            : partnerName
         }`
       : "",
     link

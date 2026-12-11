@@ -2,7 +2,7 @@
 title: House of Fraser
 period: 2007
 order: 35
-client:
+with:
   title: LBI
   link: http://www.digitaslbi.com/uk/
 image:

@@ -2,7 +2,7 @@
 title: BT
 period: 2020–2022
 order: 6
-client:
+with:
   title: Measured
   link: https://measured.co
 image:

@@ -2,7 +2,7 @@
 title: Cadbury
 period: 2010
 order: 25
-client:
+with:
   title: Pirata
 image:
   width: 199

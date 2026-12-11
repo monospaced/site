@@ -2,7 +2,7 @@
 title: USC
 period: 2007
 order: 36
-client:
+with:
   title: LBI
   link: http://www.digitaslbi.com/uk/
 image:

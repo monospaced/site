@@ -2,7 +2,7 @@
 title: Silu
 period: 2011
 order: 22
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

@@ -2,7 +2,7 @@
 title: Amberlight
 period: 2010
 order: 24
-client:
+with:
   title: Profit From Play
   link: https://profitfromplay.com
 image:

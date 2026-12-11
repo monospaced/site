@@ -3,7 +3,7 @@ title: Hubble
 period: 2019–2023
 order: 5
 link: https://www.hubblehq.com
-client:
+with:
   title: Measured
   link: https://measured.co
 image:
