@@ -1,6 +1,10 @@
 {
+  "archive": {
+    "description": "Past work by Scott Boyle, 2005–2026."
+  },
   "author": "Scott Boyle",
   "description": "Monospaced is the independent design systems consultancy of Scott Boyle, based in London, UK, working at the intersection of brand, product and engineering.",
+  "authorJobTitle": "Design systems consultant",
   "feed": {
     "description": "Notes and links from Monospaced, the design systems consultancy of Scott Boyle."
   },

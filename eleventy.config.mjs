@@ -58,6 +58,13 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date),
   );
 
+  // The archived projects, newest first, as set by each one's `order`.
+  eleventyConfig.addCollection("archive", (collectionsApi) =>
+    collectionsApi
+      .getFilteredByGlob("src/archive/*.md")
+      .sort((a, b) => a.data.order - b.data.order),
+  );
+
   // The links by year, newest year first: a page each (see links/year.11ty.ts).
   eleventyConfig.addCollection("linkYears", (collectionsApi) => {
     const years = new Map();
@@ -101,6 +108,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     "node_modules/@monospaced/set-assets/src/favicons": "assets/favicons",
     "node_modules/@monospaced/set-assets/src/fonts": "assets/fonts",
+    "src/archive/media": "assets/archive",
     "src/v1": "v1",
   });
 

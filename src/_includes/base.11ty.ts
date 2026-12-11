@@ -39,6 +39,8 @@ export interface BasePageData {
   ogImage?: string;
   /** Eleventy-supplied current page data. */
   page?: { url?: string };
+  /** The section the page belongs to, named in its title after its own. */
+  section?: string;
   site: SiteData;
   title?: string;
 }
@@ -184,6 +186,39 @@ const buildFooter = (footer: FooterData, site: SiteData): string =>
     }),
   });
 
+/* Structured data for the homepage: who the site is about, and the
+   organization they work through. The profiles are the footer's links to
+   other sites. A "<" is escaped so the data can't close its script
+   element. */
+const buildStructuredData = (footer: FooterData, site: SiteData): string => {
+  const organization = { "@id": `${site.url}/#organization` };
+
+  return `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${site.url}/#person`,
+        jobTitle: site.authorJobTitle,
+        name: site.author,
+        sameAs: footer.links
+          .map(({ href }) => href)
+          .filter((href) => href.startsWith("https://")),
+        url: `${site.url}/`,
+        worksFor: organization,
+      },
+      {
+        "@type": "Organization",
+        ...organization,
+        description: site.description,
+        founder: { "@id": `${site.url}/#person` },
+        name: site.organization,
+        url: `${site.url}/`,
+      },
+    ],
+  }).replaceAll("<", "\\u003c")}</script>\n`;
+};
+
 const renderBasePage = (data: BasePageData): string => {
   const { footer, nav, site } = data;
   const home = data.page?.url === "/";
@@ -224,7 +259,9 @@ const renderBasePage = (data: BasePageData): string => {
     children: themeBootstrap + page,
   });
 
-  const title = data.title ? `${data.title} | ${site.title}` : site.title;
+  const title = [data.title, data.section, site.title]
+    .filter(Boolean)
+    .join(" | ");
   const description = data.description ?? site.description;
   const canonical = `${site.url}${data.page?.url ?? "/"}`;
   // OG images must be absolute URLs; site-relative paths get the site origin.
@@ -269,7 +306,7 @@ const renderBasePage = (data: BasePageData): string => {
 <link rel="alternate" type="application/atom+xml" title="${attr(site.title)}: Links" href="/links/feed.xml">
 <link rel="preload" href="/assets/fonts/Berkeley Mono Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
-${motionBootstrap}</head>
+${home ? buildStructuredData(footer, site) : ""}${motionBootstrap}</head>
 <body>${root}<script type="module" src="/assets/main.js"></script></body>
 </html>`;
 };

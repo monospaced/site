@@ -207,8 +207,9 @@ html {
 /* A tag's page opens its body with a smaller title than the section's own,
    so side by side the two sit on one baseline, not at one top edge. The
    tags index has the class too, for its measure, and is unchanged by this:
-   its tags are the title's size. */
-:where(.set) .site-section:has(> .body > .tags-list) {
+   its tags are the title's size. The archive's first project lines up with
+   its title the same way. */
+:where(.set) .site-section:has(> .body > :is(.tags-list, .archive-list)) {
   align-items: first baseline;
 }
 
@@ -378,9 +379,9 @@ html {
   }
 }
 
-/* The notes, links and tags pages: the list keeps to the copy's measure,
-   which is in ems of the body font. */
-:where(.set) :is(.notes-list, .links-list, .tags-list) {
+/* The notes, links, tags and archive pages: the list keeps to the copy's
+   measure, which is in ems of the body font. */
+:where(.set) :is(.notes-list, .links-list, .tags-list, .archive-list) {
   font: var(--set-typography-text-body-md-font);
   font-variation-settings: var(
     --set-typography-font-variation-settings-default
@@ -392,6 +393,26 @@ html {
      content and the section's own padding is enough. */
   @media (width >= 64em) {
     padding-block-end: 0;
+  }
+}
+
+/* An archived project's small screenshot with the copy beside it. The copy
+   takes the space the screenshot leaves, and drops below it once that is
+   too narrow to read in. */
+:where(.set) .archive-lockup {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--set-spacing-vertical-700) var(--set-spacing-horizontal-800);
+
+  .media {
+    flex: none;
+    max-inline-size: 100%;
+  }
+
+  .copy {
+    flex: 1 1 18rem;
+    min-inline-size: 0;
   }
 }
 
