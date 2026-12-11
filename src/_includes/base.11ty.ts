@@ -257,11 +257,7 @@ const renderBasePage = (data: BasePageData): string => {
     children: themeBootstrap + page,
   });
 
-  const title = data.title
-    ? `${data.title} | ${site.title}`
-    : home
-      ? site.homeTitle
-      : site.title;
+  const title = data.title ? `${data.title} | ${site.title}` : site.title;
   const description = data.description ?? site.description;
   const canonical = `${site.url}${data.page?.url ?? "/"}`;
   // OG images must be absolute URLs; site-relative paths get the site origin.

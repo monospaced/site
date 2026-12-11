@@ -23,8 +23,6 @@ export interface SiteData {
   description: string;
   /** The feed of everything. */
   feed: { description: string };
-  /** The homepage's own title, which names the author beside the site. */
-  homeTitle: string;
   links: {
     description: string;
     /** For a year page; "{year}" stands for the year. */
