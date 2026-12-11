@@ -1,7 +1,7 @@
 ---
 title: Just Eat
 period: 2011–2016
-order: 17
+order: 15
 client:
   title: Profit From Play
   link: https://profitfromplay.com

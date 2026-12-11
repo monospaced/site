@@ -1,7 +1,7 @@
 ---
 title: Mono Disco
 period: 2023–2024
-order: 6
+order: 4
 link: https://monodisco.bandcamp.com/merch
 image:
   width: 398

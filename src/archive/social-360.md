@@ -1,7 +1,7 @@
 ---
 title: Social 360
 period: 2014–2018
-order: 11
+order: 9
 client:
   title: Profit From Play
   link: https://profitfromplay.com

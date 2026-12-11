@@ -1,7 +1,7 @@
 ---
 title: Lloyds
 period: 2010
-order: 28
+order: 26
 client:
   title: Suburb
 image:

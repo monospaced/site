@@ -1,7 +1,7 @@
 ---
 title: Dow Jones
 period: 2008–2013
-order: 20
+order: 18
 client:
   title: Profit From Play
   link: https://profitfromplay.com

@@ -40,7 +40,6 @@ export default class ArchiveIndex {
     return {
       eleventyComputed: {
         description: (data: ArchiveIndexData) => data.site.archive.description,
-        motion: false,
       },
       eleventyImport: { collections: ["archive"] },
       layout: "base.11ty.ts",

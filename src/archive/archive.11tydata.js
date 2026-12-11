@@ -7,8 +7,6 @@ export default {
   eleventyComputed: {
     description: (data) =>
       `${data.title}, ${data.period}. From the archive of Scott Boyle's past work.`,
-    // A recording moves by itself, so its page offers the motion switch.
-    motion: (data) => Boolean(data.video),
   },
   layout: "archive.11ty.ts",
   permalink: (data) => `/archive/${data.page.fileSlug}/`,

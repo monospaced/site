@@ -1,7 +1,7 @@
 ---
 title: Stordis
 period: 2011
-order: 25
+order: 23
 image:
   width: 199
   height: 231

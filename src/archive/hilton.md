@@ -1,7 +1,7 @@
 ---
 title: Hilton
 period: 2023–2025
-order: 5
+order: 3
 link: https://www.hilton.com
 client:
   title: Measured

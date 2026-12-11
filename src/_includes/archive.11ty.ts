@@ -11,7 +11,6 @@ import {
   renderSetProse,
   renderSetStack,
   renderSetText,
-  renderSetVideo,
 } from "@monospaced/set-core";
 
 import {
@@ -49,34 +48,16 @@ const renderDetails = ({ client, link, title }: ArchiveProject): string => {
   );
 };
 
-/* The screenshot or recording, at the size it was made for. A recording
-   loads only its first frame until the script starts it (see
-   scripts/motion.js). */
-const renderMedia = (
-  { image, title, video }: ArchiveProject,
-  slug: string,
-): string => {
-  if (video) {
-    return renderSetVideo({
-      height: video.height,
-      loop: true,
-      muted: true,
-      playsInline: true,
-      preload: "metadata",
-      src: archiveMediaPath(slug, "mp4"),
-      width: video.width,
-    });
-  }
-
-  return image
+/* The screenshot, at the size it was made for. */
+const renderMedia = ({ image, title }: ArchiveProject, slug: string): string =>
+  image
     ? renderSetImage({
         alt: `Screenshot of the ${title} project.`,
         height: image.height,
-        src: archiveMediaPath(slug, "jpg"),
+        src: archiveMediaPath(slug),
         width: image.width,
       })
     : "";
-};
 
 /* An archived project, in the article layout's column: the title and when
    the work was done, the copy, then the screenshot. */

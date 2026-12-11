@@ -1,7 +1,7 @@
 ---
 title: Refinitiv
 period: 2018–2019
-order: 9
+order: 7
 link: https://www.lseg.com
 image:
   width: 398

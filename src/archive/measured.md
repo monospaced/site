@@ -1,7 +1,7 @@
 ---
 title: Measured
 period: 2020–2026
-order: 3
+order: 1
 link: https://measured.co
 image:
   width: 398

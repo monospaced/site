@@ -1,7 +1,7 @@
 ---
 title: Thomson Reuters
 period: 2017–2019
-order: 10
+order: 8
 image:
   width: 398
   height: 312

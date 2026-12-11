@@ -14,8 +14,6 @@ export interface ArchiveProject {
       a lone year as a number. */
   period: number | string;
   title: string;
-  /** A silent, looping screen recording in place of the screenshot. */
-  video?: ArchiveMedia;
 }
 
 export interface ArchiveMedia {
@@ -33,6 +31,6 @@ export interface ArchiveItem {
 /** The archive's index. */
 export const ARCHIVE_PATH = "/archive/";
 
-/** A project's screenshot or recording, copied to the site's assets. */
-export const archiveMediaPath = (slug: string, extension: string): string =>
-  `/assets/archive/${slug}.${extension}`;
+/** A project's screenshot, copied to the site's assets. */
+export const archiveMediaPath = (slug: string): string =>
+  `/assets/archive/${slug}.jpg`;

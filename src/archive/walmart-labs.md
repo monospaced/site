@@ -1,7 +1,7 @@
 ---
 title: Walmart Labs
 period: 2010
-order: 32
+order: 30
 client:
   title: Profit From Play
   link: https://profitfromplay.com

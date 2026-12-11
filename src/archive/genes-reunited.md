@@ -1,7 +1,7 @@
 ---
 title: Genes Reunited
 period: 2012
-order: 22
+order: 20
 client:
   title: Profit From Play
   link: https://profitfromplay.com

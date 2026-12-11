@@ -1,7 +1,7 @@
 ---
 title: Compass Group
 period: 2017
-order: 13
+order: 11
 image:
   width: 398
   height: 244

@@ -1,7 +1,7 @@
 ---
 title: Ogilvy
 period: 2010
-order: 29
+order: 27
 client:
   title: OgilvyOne
   link: https://ogilvy.com/uk/
