@@ -36,7 +36,8 @@ const renderRow = ({ data, url }: ArchiveItem): string =>
 export default class ArchiveIndex {
   data() {
     // The directory data file points Markdown items at the project layout;
-    // the index overrides it, along with its filename-derived permalink.
+    // the index overrides it, along with its filename-derived permalink and
+    // the section its title would otherwise repeat.
     return {
       eleventyComputed: {
         description: (data: ArchiveIndexData) => data.site.archive.description,
@@ -44,6 +45,7 @@ export default class ArchiveIndex {
       eleventyImport: { collections: ["archive"] },
       layout: "base.11ty.ts",
       permalink: "/archive/",
+      section: "",
       title: "Archive",
     };
   }

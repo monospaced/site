@@ -39,6 +39,8 @@ export interface BasePageData {
   ogImage?: string;
   /** Eleventy-supplied current page data. */
   page?: { url?: string };
+  /** The section the page belongs to, named in its title after its own. */
+  section?: string;
   site: SiteData;
   title?: string;
 }
@@ -257,7 +259,9 @@ const renderBasePage = (data: BasePageData): string => {
     children: themeBootstrap + page,
   });
 
-  const title = data.title ? `${data.title} | ${site.title}` : site.title;
+  const title = [data.title, data.section, site.title]
+    .filter(Boolean)
+    .join(" | ");
   const description = data.description ?? site.description;
   const canonical = `${site.url}${data.page?.url ?? "/"}`;
   // OG images must be absolute URLs; site-relative paths get the site origin.
