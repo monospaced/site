@@ -13,3 +13,5 @@ image:
 Led the build and delivery of a complex single-page web application, including Highcharts data visualisation, Redux state management, and Jest unit testing.
 
 Also delivered a full marketing website, including front end and CMS (Perch).
+
+Social 360 has since been acquired by Signal AI.
