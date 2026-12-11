@@ -56,18 +56,9 @@ export default class ArchiveIndex {
         level: 1,
         title: data.title,
         body: `<div class="archive-list">${renderSetStack({
-          gap: "md",
-          children:
-            renderSetText({
-              as: "p",
-              children: data.site.archive.intro,
-              size: "lg",
-            }) +
-            renderSetStack({
-              as: "ul",
-              gap: "xs",
-              children: data.collections.archive.map(renderRow).join(""),
-            }),
+          as: "ul",
+          gap: "xs",
+          children: data.collections.archive.map(renderRow).join(""),
         })}</div>`,
       }),
     });

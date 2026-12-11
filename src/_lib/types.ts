@@ -11,11 +11,7 @@ export interface LinkData {
 
 export interface SiteData {
   /** The archive of past work, moved over from scottboyle.uk. */
-  archive: {
-    description: string;
-    /** The line that opens the archive's index. */
-    intro: string;
-  };
+  archive: { description: string };
   /** Feed author name, and the person the site is about. */
   author: string;
   /** What the author does, for the structured data. */

@@ -2,12 +2,10 @@ import {
   escapeHtml,
   renderSetBox,
   renderSetContainer,
-  renderSetDivider,
   renderSetGrid,
   renderSetGridItem,
   renderSetHeading,
   renderSetImage,
-  renderSetLink,
   renderSetProse,
   renderSetStack,
   renderSetText,
@@ -34,18 +32,21 @@ const renderDetails = ({ client, link, title }: ArchiveProject): string => {
     ? `<span translate="no">${escapeHtml(client.title)}</span>`
     : "";
 
-  return (
-    (client
-      ? `<p><strong>With:</strong> ${
+  // One paragraph, a line each.
+  const lines = [
+    client
+      ? `<strong>With:</strong> ${
           client.link
             ? `<a href="${escapeHtml(client.link)}">${clientName}</a>`
             : clientName
-        }</p>`
-      : "") +
-    (link
-      ? `<p><strong>Visit:</strong> <a href="${escapeHtml(link)}">${name}</a></p>`
-      : "")
-  );
+        }`
+      : "",
+    link
+      ? `<strong>Visit:</strong> <a href="${escapeHtml(link)}">${name}</a>`
+      : "",
+  ].filter(Boolean);
+
+  return lines.length > 0 ? `<p>${lines.join("<br>")}</p>` : "";
 };
 
 /* The screenshot, at the size it was made for. */
@@ -59,8 +60,12 @@ const renderMedia = ({ image, title }: ArchiveProject, slug: string): string =>
       })
     : "";
 
+/* The older screenshots are half the width of the newer ones, or less. */
+const SMALL_IMAGE_WIDTH = 199;
+
 /* An archived project, in the article layout's column: the title and when
-   the work was done, the copy, then the screenshot. */
+   the work was done, the screenshot where an article has its divider, then
+   the copy. A small screenshot sits beside the copy instead. */
 export default class Archive {
   data() {
     return {
@@ -69,6 +74,14 @@ export default class Archive {
   }
 
   render(data: ArchiveData): string {
+    const media = renderMedia(data, data.page.fileSlug);
+    const copy = renderSetProse({
+      hangingPunctuation: "notebook",
+      children: data.content + renderDetails(data),
+    });
+    // A small screenshot has the copy beside it, not under it.
+    const beside = (data.image?.width ?? 0) <= SMALL_IMAGE_WIDTH;
+
     return renderSetContainer({
       maxInlineSize: "default",
       children: renderSetBox({
@@ -77,14 +90,13 @@ export default class Archive {
         responsive: true,
         children: renderSetGrid({
           children: renderSetGridItem({
-            colSpan: 10,
+            colSpan: 8,
             colStart: 2,
             children: renderSetStack({
               gap: "md",
-              responsive: true,
               children:
                 `<header>${renderSetStack({
-                  gap: "xs",
+                  gap: "none",
                   children:
                     renderSetHeading({
                       level: 1,
@@ -92,25 +104,19 @@ export default class Archive {
                       size: "2xl",
                       children: `<span translate="no">${escapeHtml(data.title)}</span>`,
                     }) +
+                    // The bar parts the date from the link, as it parts a
+                    // note's dates. The link is in the text, as the Tags
+                    // link on a tag's page is, so it underlines on hover.
                     renderSetText({
                       monospaced: true,
+                      linkVisited: false,
                       size: "sm",
-                      children: String(data.period),
+                      children: `${data.period} | <a href="${ARCHIVE_PATH}">Archive</a>`,
                     }),
                 })}</header>` +
-                renderSetDivider({ tone: "brand" }) +
-                renderSetProse({
-                  hangingPunctuation: "notebook",
-                  responsive: true,
-                  children: data.content + renderDetails(data),
-                }) +
-                renderMedia(data, data.page.fileSlug) +
-                renderSetLink({
-                  href: ARCHIVE_PATH,
-                  label: "Archive",
-                  size: "sm",
-                  tone: "neutral",
-                }),
+                (beside
+                  ? `<div class="archive-lockup"><div class="media">${media}</div><div class="copy">${copy}</div></div>`
+                  : media + copy),
             }),
           }),
         }),
