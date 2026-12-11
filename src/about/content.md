@@ -7,6 +7,8 @@ work for agencies, startups and large organisations including Thomson Reuters, J
 and BT. From 2020, Scott co-owned and ran [Measured](https://measured.co), a digital
 product consultancy, before relaunching Monospaced in 2026.
 
+[Past work, 2005–2026 →](/archive/)
+
 Monospaced takes its name from the fixed-width typefaces used in computer terminals and code editors.
 
 This site is designed and built with [Set](https://set.monospaced.com), Monospaced's
