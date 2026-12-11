@@ -11,6 +11,6 @@ image:
   height: 224
 ---
 
-Via Monspaced, Migrated Hubble’s site from AngularJS to React and architected a UI system to support their new brand.
+Via Monospaced, migrated Hubble’s site from AngularJS to React and architected a UI system to support their new brand.
 
 Later, via Measured, led a project to expand and refine their On-Demand product.
