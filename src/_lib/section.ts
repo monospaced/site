@@ -24,7 +24,7 @@ export const renderSiteSection = ({
   const heading = renderSetHeading({
     id,
     level,
-    size: "lg",
+    size: "xl",
     children: title,
   });
 
