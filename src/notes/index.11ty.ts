@@ -32,7 +32,7 @@ export default class NotesIndex {
     return renderSetContainer({
       maxInlineSize: "wide",
       children:
-        renderBanner("2025-10-23_12.15.15--cyan") +
+        renderBanner("2018-11-11_10.29.59--cyan") +
         renderSiteSection({
           id: "notes",
           level: 1,

@@ -6,10 +6,8 @@ const CLOUDINARY = "https://res.cloudinary.com/monospaced/image/upload";
 
 /* The crop and size of each export, narrowest viewport first. The
    breakpoints match the ratio changes in styles.css (see `.site-banner`),
-   with one extra step inside 16:9 and one inside 4:1 where the export size
-   changes. */
+   with one extra step inside 4:1 where the export size changes. */
 const BANNER_SOURCES = [
-  { media: "(width < 480px)", name: "16x9--640" },
   { media: "(width < 768px)", name: "16x9--960" },
   { media: "(width < 1280px)", name: "21x9" },
   { media: "(width < 1536px)", name: "3x1--1920" },
@@ -22,8 +20,9 @@ const BANNER_WIDEST = "4x1--2560";
 /**
  * A section's banner: a Screen-treated photograph, full bleed, and still, so
  * the list under it is quiet to read. Its ratio changes with the viewport,
- * and each ratio has its own export, sized to keep the dot between about 1
- * and 2 CSS px.
+ * and each ratio has its own export, sized to keep the dot under about 2
+ * CSS px. Phones share the 16:9 export of small tablets, so their picture is
+ * no coarser.
  *
  * @param photo - The photograph's name on Cloudinary, up to its crop.
  */
