@@ -55,7 +55,7 @@ export default class ArchiveIndex {
     return renderSetContainer({
       maxInlineSize: "wide",
       children:
-        renderBanner("2018-11-11_10.29.59--cyan") +
+        renderBanner("2017-08-26_16.17.11--cyan") +
         renderSiteSection({
           id: "archive",
           level: 1,
