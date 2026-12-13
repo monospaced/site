@@ -12,4 +12,4 @@ image:
 
 Helped establish the design systems practice from scratch, including the digital brand expression, design token schema and Figma-to-code workflow.
 
-Led integration of the new system into the existing tech stack, using agentic engineering workflows to accelerate delivery without compromising UI quality or accessibility.
+Led integration of the new system into the existing tech stack, using AI-assisted workflows to accelerate delivery without compromising UI quality or accessibility.
