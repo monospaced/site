@@ -155,8 +155,10 @@ html {
 /* A titled section: the title in the first four columns and the body in
    the rest, stacked below the notebook breakpoint (see _lib/section.ts).
    Set's Grid can't stand in: it answers to its container, not the
-   viewport. */
+   viewport. The title is larger than the type a body opens with, so side
+   by side the two sit on one baseline, not at one top edge. */
 :where(.set) .site-section {
+  align-items: first baseline;
   display: grid;
   gap: var(--site-section-stack-gap, var(--set-spacing-vertical-700))
     var(--set-layout-grid-gap-md);
@@ -204,13 +206,10 @@ html {
   }
 }
 
-/* A tag's page opens its body with a smaller title than the section's own,
-   so side by side the two sit on one baseline, not at one top edge. The
-   tags index has the class too, for its measure, and is unchanged by this:
-   its tags are the title's size. The archive's first project lines up with
-   its title the same way. */
-:where(.set) .site-section:has(> .body > :is(.tags-list, .archive-list)) {
-  align-items: first baseline;
+/* The projects open with an image, which has no baseline to share, so
+   they keep to the title's top edge. */
+:where(.set) .site-section:has(> .body > .home-projects) {
+  align-items: start;
 }
 
 /* Stacked, a title over the portrait reads as further away than one over
@@ -247,6 +246,12 @@ html {
 
   .portrait {
     inline-size: calc(29 * var(--set-spacing-vertical-400));
+  }
+
+  /* The paragraph's first line, not the portrait, is what the section's
+     title lines up with. */
+  .lede {
+    align-self: first baseline;
   }
 }
 

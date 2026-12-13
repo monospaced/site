@@ -239,7 +239,7 @@ const renderContact = ({ items, title }: HomeData["contact"]): string =>
     children:
       renderSetHeading({
         level: 3,
-        size: "lg",
+        size: "xl",
         children: title,
       }) +
       renderSetText({
@@ -267,14 +267,14 @@ const renderAbout = ({ about, contact }: HomeData): string =>
         src: ABOUT_PORTRAIT,
         width: 256,
       },
-    )}</div>${renderSetText({
+    )}</div><div class="lede">${renderSetText({
       as: "p",
       // The markdown's own paragraph wrapper comes off: Text supplies one.
       children: processMarkdown(aboutIntro)
         .trim()
         .replace(/^<p>|<\/p>$/g, ""),
       size: "lg",
-    })}</div>${renderSetProse({
+    })}</div></div>${renderSetProse({
       children: processMarkdown(aboutRest.join("\n\n")),
     })}</div>${renderContact(contact)}`,
   });

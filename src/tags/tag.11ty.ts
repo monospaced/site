@@ -32,7 +32,7 @@ const renderGroup = (title: string, rows: string[]): string =>
     ? renderSetStack({
         gap: "md",
         children:
-          renderSetHeading({ children: title, level: 2, size: "sm" }) +
+          renderSetHeading({ children: title, level: 2, size: "md" }) +
           renderSetStack({ as: "ul", children: rows.join(""), gap: "lg" }),
       })
     : "";
