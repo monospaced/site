@@ -9,7 +9,6 @@ const CLOUDINARY = "https://res.cloudinary.com/monospaced/image/upload";
    with one extra step inside 16:9 and one inside 4:1 where the export size
    changes. */
 const BANNER_SOURCES = [
-  { media: "(width < 480px)", name: "16x9--640" },
   { media: "(width < 768px)", name: "16x9--960" },
   { media: "(width < 1280px)", name: "21x9" },
   { media: "(width < 1536px)", name: "3x1--1920" },
