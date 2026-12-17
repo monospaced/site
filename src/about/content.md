@@ -9,7 +9,7 @@ product consultancy, before relaunching Monospaced in 2026.
 
 Monospaced takes its name from the fixed-width typefaces used in computer terminals and code editors.
 
-This site is designed and built with [Set](https://set.monospaced.com), Monospaced's
-own design system.
+This site is designed and built by Monospaced with [Set](https://set.monospaced.com),
+its own design system.
 
 Monospaced is based in London, UK.
