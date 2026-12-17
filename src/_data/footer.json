@@ -21,10 +21,14 @@
       "label": "RSS feed"
     }
   ],
-  "legal": {
-    "link": {
+  "pages": [
+    {
+      "href": "/archive/",
+      "label": "Archive"
+    },
+    {
       "href": "/legal/",
       "label": "Legal"
     }
-  }
+  ]
 }
