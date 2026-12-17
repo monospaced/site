@@ -121,10 +121,9 @@ export interface FooterLink extends LinkData {
 }
 
 export interface FooterData {
-  legal: {
-    link: LinkData;
-  };
   links: FooterLink[];
+  /** The site's own supporting pages, listed on one line above the copyright line. */
+  pages: LinkData[];
 }
 
 export type NavData = LinkData[];

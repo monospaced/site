@@ -2,6 +2,7 @@ import {
   renderSetAutoplay,
   renderSetBox,
   renderSetContainer,
+  renderSetDivider,
   renderSetInline,
   renderSetLightswitch,
   renderSetLink,
@@ -153,11 +154,18 @@ const buildFooter = (footer: FooterData, site: SiteData): string =>
                 align: "end",
                 gap: "none",
                 children:
-                  renderSetLink({
-                    href: footer.legal.link.href,
-                    label: footer.legal.link.label,
-                    size: "sm",
-                    tone: "neutral",
+                  renderSetInline({
+                    gap: "xs",
+                    children: footer.pages
+                      .map(({ href, label }) =>
+                        renderSetLink({
+                          href,
+                          label,
+                          size: "sm",
+                          tone: "neutral",
+                        }),
+                      )
+                      .join(renderSetDivider({ orientation: "vertical" })),
                   }) +
                   renderSetText({
                     as: "p",
