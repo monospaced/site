@@ -46,20 +46,6 @@ html {
   }
 }
 
-/* The motion switch's wrapper: hidden until the script runs, and under
-   reduced motion, where nothing moves. */
-:where(.set) .site-motion {
-  display: flex;
-
-  &[hidden] {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    display: none;
-  }
-}
-
 /* Homepage header. Set's header is transparent there, so this draws the
    background and bottom border behind it: absent over the hero, faded in
    once the hero's logo has gone, along with the header's own logo. The logo
@@ -354,7 +340,7 @@ html {
 
   /* Paused with the motion switch, the line stops where it is. It keeps its
      shape, so nothing on the page moves. */
-  :root[data-motion="off"] & .track {
+  [data-set-motion="off"] & .track {
     animation-play-state: paused;
   }
 }

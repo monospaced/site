@@ -1,5 +1,3 @@
-import { isMotionOff } from "./motion";
-
 // Homepage: the header sits see-through over the hero, which is the logo.
 // As soon as the hero's logo starts to pass under the header, the header gains
 // its background and its own logo; scrolling back returns it to the opening
@@ -21,8 +19,9 @@ export const initHomeHeader = () => {
         header.dataset.hero = past ? "past" : "top";
 
         // Replay the logo's boot animation each time it returns. Under reduced
-        // motion Set gives it no animation, so there is nothing to restart.
-        if (past && !isMotionOff()) {
+        // motion, or with motion switched off, Set gives it no animation, so
+        // there is nothing to restart.
+        if (past) {
           for (const animation of header.getAnimations({ subtree: true })) {
             // Leave the header's own fade transitions alone.
             if (animation instanceof CSSAnimation) {
