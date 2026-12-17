@@ -99,7 +99,7 @@ const PROJECT_IMAGE_NARROW = "(width <= 512px)";
 
 /* Every image here is a 16:9 export, the same shape as the videos. A video
    shows its poster and loads nothing more until it nears the viewport, when
-   the script starts it (see scripts/motion.js). */
+   the script starts it (see scripts/videos.js). */
 const renderProjectMedia = ({ image, video }: HomeProject): string => {
   if (video) {
     return renderSetVideo({

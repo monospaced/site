@@ -1,4 +1,5 @@
 import {
+  renderSetAutoplay,
   renderSetBox,
   renderSetContainer,
   renderSetInline,
@@ -10,12 +11,12 @@ import {
   renderSetRoot,
   renderSetStack,
   renderSetText,
+  SET_AUTOPLAY_STORAGE_KEY,
   SET_LIGHTSWITCH_STORAGE_KEY,
   type SetNavCurrent,
 } from "@monospaced/set-core";
 
 import { brandIcons } from "../_lib/icons";
-import { MOTION_STORAGE_KEY, renderMotionButton } from "../_lib/motion";
 import type { FooterData, FooterLink, NavData, SiteData } from "../_lib/types";
 
 // Stamped at build time; the footer copyright year refreshes on each build.
@@ -77,14 +78,6 @@ const buildNav = (nav: NavData, currentUrl?: string): string =>
     size: "md",
   });
 
-/* The motion switch (see _lib/motion.ts) in a wrapper, which carries what
-   Button has no prop for: hidden until the script runs, and hidden under
-   reduced motion, where nothing moves. Only a page with motion has it. */
-const buildMotionSwitch = (): string =>
-  `<span class="site-motion" hidden>${renderMotionButton({
-    paused: false,
-  })}</span>`;
-
 /* On the homepage the header sits over the hero, which carries the logo:
    it starts see-through with its own logo hidden, then gains its background
    and logo once the hero's logo has scrolled away (see scripts/index.js and
@@ -116,7 +109,7 @@ const buildHeader = (
             buildNav(nav, currentUrl) +
             `<div class="site-header-switches">${
               renderSetLightswitch({ size: "lg" }) +
-              (motion ? buildMotionSwitch() : "")
+              (motion ? renderSetAutoplay({ size: "lg" }) : "")
             }</div>`
           }</div>`,
       }),
@@ -245,18 +238,19 @@ const renderBasePage = (data: BasePageData): string => {
     SET_LIGHTSWITCH_STORAGE_KEY,
   )});if(t==="light"||t==="dark")document.currentScript.closest(".set").setAttribute("data-set-theme",t)}catch(e){}</script>`;
 
-  /* Stamps a stored motion choice onto the document before it paints, so
-     paused motion never starts. */
+  /* Stamps a stored pause onto the root before its content parses, so
+     paused motion never starts. Autoplay applies it too, but only once the
+     script has run. */
   const motionBootstrap = data.motion
     ? `<script>try{if(localStorage.getItem(${JSON.stringify(
-        MOTION_STORAGE_KEY,
-      )})==="off")document.documentElement.dataset.motion="off"}catch(e){}</script>`
+        SET_AUTOPLAY_STORAGE_KEY,
+      )})==="off")document.currentScript.closest(".set").setAttribute("data-set-motion","off")}catch(e){}</script>`
     : "";
 
   const root = renderSetRoot({
     appOverscrollBehavior: "none",
     appRoot: true,
-    children: themeBootstrap + page,
+    children: themeBootstrap + motionBootstrap + page,
   });
 
   const title = [data.title, data.section, site.title]
@@ -306,7 +300,7 @@ const renderBasePage = (data: BasePageData): string => {
 <link rel="alternate" type="application/atom+xml" title="${attr(site.title)}: Links" href="/links/feed.xml">
 <link rel="preload" href="/assets/fonts/Berkeley Mono Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
-${home ? buildStructuredData(footer, site) : ""}${motionBootstrap}</head>
+${home ? buildStructuredData(footer, site) : ""}</head>
 <body>${root}<script type="module" src="/assets/main.js"></script></body>
 </html>`;
 };

@@ -1,8 +1,8 @@
 import { defineSetComponents } from "@monospaced/set-core";
 
 import { initHomeHeader } from "./home-header";
-import { initMotion } from "./motion";
+import { initVideos } from "./videos";
 
 defineSetComponents();
-initMotion();
+initVideos();
 initHomeHeader();
