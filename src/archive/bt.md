@@ -6,6 +6,7 @@ link: https://business.bt.com
 with:
   title: Measured
   link: https://measured.co
+  caseStudy: https://measured.co/work/bt
 image:
   width: 398
   height: 181

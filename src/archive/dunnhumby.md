@@ -5,6 +5,7 @@ order: 2
 with:
   title: Measured
   link: https://measured.co
+  caseStudy: https://measured.co/work/dunnhumby
 image:
   width: 398
   height: 224

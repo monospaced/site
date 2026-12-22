@@ -6,6 +6,7 @@ link: https://www.hilton.com
 with:
   title: Measured
   link: https://measured.co
+  caseStudy: https://measured.co/work/hilton
 image:
   width: 398
   height: 216

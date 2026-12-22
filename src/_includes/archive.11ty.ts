@@ -24,8 +24,7 @@ export interface ArchiveData extends ArchiveProject {
   page: { fileSlug: string };
 }
 
-/* Who the work was with and where it lives now, as the last lines of the
-   copy. */
+/* The project's partner and links, as the last lines of the copy. */
 const renderDetails = ({
   link,
   title,
@@ -35,6 +34,9 @@ const renderDetails = ({
   const partnerName = partner
     ? `<span translate="no">${escapeHtml(partner.title)}</span>`
     : "";
+  const caseStudy = partner?.caseStudy
+    ? ` | <a href="${escapeHtml(partner.caseStudy)}">Case study</a>`
+    : "";
 
   const lines = [
     partner
@@ -42,7 +44,7 @@ const renderDetails = ({
           partner.link
             ? `<a href="${escapeHtml(partner.link)}">${partnerName}</a>`
             : partnerName
-        }`
+        }${caseStudy}`
       : "",
     link
       ? `<strong>Visit:</strong> <a href="${escapeHtml(link)}">${name}</a>`

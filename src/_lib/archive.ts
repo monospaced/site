@@ -12,8 +12,9 @@ export interface ArchiveProject {
       a lone year as a number. */
   period: number | string;
   title: string;
-  /** Who the work was done with or through, linked where they have a site. */
-  with?: { link?: string; title: string };
+  /** Who the work was done with or through, with links to their site and
+      case study where they have them. */
+  with?: { caseStudy?: string; link?: string; title: string };
 }
 
 export interface ArchiveMedia {
